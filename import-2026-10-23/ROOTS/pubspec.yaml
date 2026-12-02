@@ -1,0 +1,42 @@
+name: roots_app
+description: A farmer-first ROOTS community app connected to Spring Boot.
+publish_to: none
+version: 0.2.0+2
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_map: ^8.3.2
+  flutter_tts: ^4.2.5
+  http: ^1.6.0
+  image_picker: ^1.2.4
+  latlong2: ^0.10.1
+  shared_preferences: ^2.5.6
+  speech_to_text: ^7.5.0
+  url_launcher: ^6.3.3
+
+dev_dependencies:
+  integration_test:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/farm-landscape.png
+    - assets/images/crops/
+  fonts:
+    - family: RootsSans
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari.ttf
+    - family: Kalam
+      fonts:
+        - asset: assets/fonts/Kalam-Regular.ttf
+

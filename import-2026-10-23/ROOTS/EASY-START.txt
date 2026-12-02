@@ -1,0 +1,49 @@
+Latest 23 October 2026: Lease / Borrow + Notifications (General / Government Schemes), cute Add Friends icon replacing the top plus, contribution panel removed, real next-story peek on the right. Post still opens sharing. All new requests/listings are session-only demos; live scheme updates are not connected. Mac: analyzer clean, 32 tests passed, release web build passed. Current screenshot: verification/iphone-story-peek-en.png. Older Windows results and older UI descriptions below are historical.
+
+ROOTS — same app + Dynamic Island iPhone view
+Transfer package: 23 October 2026 — latest Beej and swipe fixes
+
+1. Send this ONE ZIP to the other laptop. Extract it fully.
+2. Open the inner ROOTS folder. Do not run from inside the ZIP.
+3. For the interactive iPhone preview:
+   Windows: double-click Open-iPhone.cmd
+   Mac: double-click Open-iPhone.command
+   Keep the terminal window open while taking screenshots.
+
+The launchers need Python 3. They pick a free local port and open the browser.
+Flutter is NOT required to view the included, already-built app.
+
+If a launcher does not run, open a terminal in ROOTS and use:
+   Windows:   py -3 tools/serve_preview.py --iphone --open --port 0
+   Mac/Linux: python3 tools/serve_preview.py --iphone --open --port 0
+Use the printed URL. Port 0 picks a free port; the old laptop's 5175 server
+does not transfer. If py fails but Python is installed, use the working
+python executable instead.
+If Mac has not kept the executable permission, use:
+   bash Open-iPhone.command
+
+If Python 3 is missing, install it from https://www.python.org/downloads/
+or give CONTINUE-PROMPT.txt and this project to your coding assistant.
+For a zero-install look at the screenshots, double-click START-HERE.html.
+The actual interactive Flutter app requires the local server; do not open
+preview/index.html or preview/iphone-preview.html directly as file:// URLs.
+
+FOR EDITING / CONTINUING
+Open the extracted ROOTS folder in your coding assistant. Paste the entire
+CONTINUE-PROMPT.txt. HANDOFF.md records current state and exact SDK version.
+Official Flutter 3.47.7 + Dart 3.13.5 must be set up for the new laptop's OS
+and processor. Installed SDKs/caches and generated build/ are not included
+in this ZIP; the ready web build is included under preview/.
+Source, locked dependencies, assets, tests, ready web preview, iPhone frame,
+screenshots, previous design references and handoff notes are included.
+
+This is the existing frontend demo. Hindi/English and cream/forest-green
+design are preserved. The iPhone frame is a browser presentation, not an
+iOS build. No backend, OTP, production accounts or native device build.
+
+LATEST STATE
+Right-to-left swipe = next story; left-to-right = previous.
+Tap the animated square Beej character itself to open the chat layout.
+Five bottom items: Home, Crops, Post, Saved, Me. Search/chat are placeholders.
+Last app verification: Windows x64, 22 October 2026, analyzer clean,
+25 checks passed and release web/browser preview verified.

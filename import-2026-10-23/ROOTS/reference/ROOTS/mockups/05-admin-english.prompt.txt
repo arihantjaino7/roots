@@ -1,0 +1,21 @@
+Use case: ui-mockup.
+Create ONE high-fidelity Android MOBILE ADMIN REVIEW SCREEN for "roots", an Indian farmer community app. All interface text in ENGLISH. This is a static layout design for a teacher's presentation, no functionality. Input image: VISUAL SYSTEM REFERENCE only, the provided English farmer home screenshot. Carry over the same pale ivory #F7F8F1 surface, deep forest green typography #234B38, vivid fresh lime #CEEF87 as the main positive action, near-white cards with soft 24px corners, clean friendly humanist sans typography, rounded outline icon family and generous comfortable spacing. Not a financial dashboard or desktop admin screen; no charts, sidebar, analytics cards, tiny tables, decorative textures, or phone hardware.
+Render ONE straight-on full portrait app screenshot, same 432 x936 logical proportions as the reference, at very high resolution, no device frame, board, perspective or outer captions.
+
+Main job: an admin can see a farmer's experience, read a translated version, listen to the submitted voice note, and choose whether the post can be published. Keep task clarity over decoration, one post under review.
+
+Exact layout from top to bottom:
+1. Android status bar at top, 9:41, cellular and battery. Safe area.
+2. Clean app bar: sprout outline original logo and bold lowercase "roots" left; small understated tonal pill "Admin" immediately beside it. At right a compact outlined round profile icon. Preserve the reference's branding scale.
+3. Large heading "Review posts". Secondary sentence "Help good experiences reach more farmers."
+4. A clear simple horizontal tab bar with "Pending 8" selected in deep green, "Approved" and "Needs changes" unselected. One small pill reading "Oldest first" can sit on the next line at right only if needed, but prefer leaving it out for simplicity.
+5. One large white post-review panel, dominating the screen. At top: circular photograph of an Indian woman farmer in a mustard sari, display name "Meena Patil", smaller location/time "Nashik · 30 min ago", and quiet crop chip "Wheat". Beneath this row a small unobtrusive amber outlined clock badge "Awaiting review".
+6. A beautiful very clear landscape crop photograph of healthy golden wheat growing in an Indian field at morning, with someone's hand inspecting a wheat ear, about 210 logical pixels tall and softly rounded.
+7. Beneath photograph inside the panel: a plain line with small globe/translation icon, label "Translated from Marathi" in muted forest green and underlined "View original" on the right. Make it readable and aligned.
+8. Clear semibold post heading "A small change, a better harvest." Then short body copy, EXACTLY: "Sharing what I noticed in my wheat field this season. The crop looks healthier than last year." Keep this as an individual anecdote, no specific agronomic claim, no advice or yield statistics.
+9. A simple voice-note playback strip with a circular outlined play icon, stylized short waveform, label "Farmer's voice note" and time "0:24". It is a visual placeholder for an attached voice clip, not actually playing. White or very pale mint with subtle border; no neon bars.
+10. After the review panel a quiet single line beside small shield-check icon: "Check the photo and story before publishing."
+11. At the bottom, two clear actions in a side-by-side row with ample margin: wider lime primary button with outlined check and exact label "Approve post"; secondary outlined button with edit icon and exact label "Ask for changes". If the labels wrap, reduce button label font moderately but keep them readable, do not overlap. No aggressive red destructive action.
+12. Simple three-destination Material bottom navigation bar above Android gesture handle: icon plus "Reviews" selected in soft lime, icon plus "Community", icon plus "Profile". Different admin navigation is intentional; no farmer navigation. Keep the bottom actions visually separate from the tab bar.
+
+No invented success alert, no fake live statistics other than the explicitly illustrative pending count, no extra dense labels. The whole screenshot must fit naturally without clipping, the crop photo and important decisions remain prominent. Typography should be polished, English spelling perfect, touch controls generous, and the visual identity clearly the same as the reference.

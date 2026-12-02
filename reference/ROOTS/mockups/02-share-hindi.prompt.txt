@@ -1,0 +1,18 @@
+Use case: ui-mockup.
+Create ONE exceptionally polished HIGH-FIDELITY ANDROID MOBILE APP "SHARE YOUR FARM EXPERIENCE" SCREEN for the Indian farmer community app "roots". This is a visual design concept only.
+Input image: the provided image is the VISUAL SYSTEM REFERENCE, not an edit target. Carry over its exact pale ivory, forest green, fresh lime palette, beautiful readable Devanagari, generous scale, consistent simple rounded line icons, soft 24px corner language, subtle white cards, native Android status and gesture bars. The home screen content must NOT be repeated. Render ONE straight-on flat portrait app screenshot only, same aspect and resolution as the reference, no device frame, no perspective, no desktop, no board or annotations.
+
+Screen purpose: make contributing a crop photo and spoken experience feel effortless to a farmer who does not type confidently. One clear vertical flow, almost no reading, no complicated form, no required title, no hashtag entry, no dense text. This is the EMPTY READY-TO-SHARE STATE; do not show a photo already taken or fake recording activity. The flow should read visually as photo, voice, send.
+
+Exact structure, top to bottom:
+- Same Android status bar at top, 9:41, battery and signal.
+- Spacious top app bar with a 48dp back-arrow touch area at left and exact Hindi title "अपना अनुभव बाँटें", the same Hindi language pill "हिंदी" at right.
+- A short large friendly heading "आपके खेत में क्या नया है?" on two lines if needed. Under it one simple smaller sentence "फोटो लें, बोलकर बताएँ। बस इतना ही!"
+- A single LARGE camera capture surface, about 260 logical pixels tall, pale mint tinted neutral fill and very subtle dashed boundary, soft rounded corners, huge clear forest green outlined camera icon centered. Main label beneath the icon, exactly "फोटो लें". Beneath it a small supporting line "या गैलरी से चुनें" with a small picture icon. Use proper breathing room; camera capture must dominate the upper half as the first clear action, not be an illustration or mini photo.
+- Then a separate generous forest green outline microphone button on soft white, 76px tall, with a large mic icon and exact main label "बोलकर बताएँ", followed by short smaller supporting text "लिखना ज़रूरी नहीं है". No waveform, no timer, no fake active state.
+- A quiet optional crop-selection row with label "कौन-सी फ़सल?" and only three large rounded chips with small sprout/wheat icons and exact texts "गेहूँ", "धान", "अन्य"; one can be softly selected. Do not overcrowd.
+- A low-emphasis review reassurance row: a small outlined shield-check icon and exact short text "जाँच के बाद आपकी पोस्ट दिखेगी।". No nested card for this.
+- Near bottom one wide lime rounded primary button about 64px tall, simple outlined paper-plane icon and exact Hindi label "जाँच के लिए भेजें". Keep this above the system gesture area with generous margins. This is a static UI concept, so a ready appearance is fine but no success overlay.
+- A comfortable small helper row underneath, icon of headphones and text "मदद चाहिए? सुनें".
+No bottom tab navigation on this task screen, so the user has clear focus and can go back. No extra confirm buttons, no progress wizard, no badges, no extra form fields.
+Screen must feel like the same beautiful app as the reference, with excellent spacing, minimal cognitive load, highly readable exact Hindi, and generous 48dp+ touch areas. Entire screen visible; no overlaps, clipped text or unwanted footer.

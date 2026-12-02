@@ -1,0 +1,36 @@
+ROOTS — same app + Dynamic Island iPhone view
+Transfer package: 22 October 2026
+
+1. Send this ONE ZIP to the other laptop. Extract it fully.
+2. Open the inner ROOTS folder. Do not run from inside the ZIP.
+3. For the interactive iPhone preview:
+   Windows: double-click Open-iPhone.cmd
+   Mac: double-click Open-iPhone.command
+   Keep the terminal window open while taking screenshots.
+
+The launchers need Python 3. They pick a free local port and open the browser.
+Flutter is NOT required to view the included, already-built app.
+
+If a launcher does not run, open a terminal in ROOTS and use:
+   Windows:   py -3 tools/serve_preview.py --iphone --open
+   Mac/Linux: python3 tools/serve_preview.py --iphone --open
+If Mac has not kept the executable permission, use:
+   bash Open-iPhone.command
+
+If Python 3 is missing, install it from https://www.python.org/downloads/
+or give CONTINUE-PROMPT.txt and this project to your coding assistant.
+For a zero-install look at the screenshots, double-click START-HERE.html.
+The actual interactive Flutter app requires the local server; do not open
+preview/index.html or preview/iphone-preview.html directly as file:// URLs.
+
+FOR EDITING / CONTINUING
+Open the extracted ROOTS folder in your coding assistant. Paste the entire
+CONTINUE-PROMPT.txt. HANDOFF.md records current state and exact SDK version.
+Official Flutter 3.47.7 + Dart 3.13.5 must be set up for the new laptop's OS
+and processor. The installed Mac SDK/caches are not included in this ZIP.
+Source, locked dependencies, assets, tests, ready web preview, iPhone frame,
+screenshots, previous design references and handoff notes are included.
+
+This is the existing frontend demo. Hindi/English and cream/forest-green
+design are preserved. The iPhone frame is a browser presentation, not an
+iOS build. No backend, OTP, production accounts or native device build.

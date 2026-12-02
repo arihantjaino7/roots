@@ -1,0 +1,19 @@
+{
+    "name": "ROOTS · Organic study",
+    "short_name": "ROOTS",
+    "start_url": ".",
+    "display": "standalone",
+    "background_color": "#f5ebd8",
+    "theme_color": "#f5ebd8",
+    "description": "Farmer community interface study. Sample data, no real accounts.",
+    "orientation": "portrait-primary",
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}

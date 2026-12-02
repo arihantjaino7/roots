@@ -1,0 +1,142 @@
+{
+  "project": "ROOTS",
+  "prepared_date": "2026-10-21",
+  "scope": "Static mobile UI mockups and complete continuation context",
+  "entry_point": "START-HERE.html",
+  "offline_presentation": "Roots-presentation.html",
+  "summary": "HANDOFF.md",
+  "continuation_prompt": "CONTINUE-PROMPT.txt",
+  "manifest_self_excluded": true,
+  "exclusions": [
+    "Redundant prior ZIP archives",
+    "OS metadata",
+    "Git internals and dependency caches"
+  ],
+  "files": [
+    {
+      "path": ".impeccable/briefs/mobile-concept.md",
+      "bytes": 3382,
+      "sha256": "96c8cbb28876612bf50c1c024d4e7c1b5d76f3943b55b4e5704b305a55faba6d"
+    },
+    {
+      "path": ".impeccable/build/state.json",
+      "bytes": 1748,
+      "sha256": "1d3af18396a85f7babdb29f8d6f3362ccb9c8bfc20bc0f2386e1889504489d68"
+    },
+    {
+      "path": ".impeccable/config.json",
+      "bytes": 26,
+      "sha256": "47c9348681feca8bbb886588ee251f5e902b6a3222ba304dc99e6e59467bf562"
+    },
+    {
+      "path": ".impeccable/design.json",
+      "bytes": 11797,
+      "sha256": "f5ccb619f2ca8f5fdd145cc50465ef201984f63d1e521ce16717b15f53705249"
+    },
+    {
+      "path": ".impeccable/review/mockup-review.md",
+      "bytes": 1017,
+      "sha256": "4c4ccbddbfd0d6325505fb5fe7dc2610f15f2177d9d386444cb360aacd77e6ad"
+    },
+    {
+      "path": ".impeccable/review/presentation-hindi.png",
+      "bytes": 37156,
+      "sha256": "182fe64f968f062d2e1db02443546c7c60799eaab2ebc84291b9655d2ede047a"
+    },
+    {
+      "path": ".impeccable/review/presentation-mobile.png",
+      "bytes": 48558,
+      "sha256": "99cc813bc1d120bbdf5f8e1510da6c929d82e1250256a70cabbb2650b6cb6c9d"
+    },
+    {
+      "path": "CONTINUE-PROMPT.txt",
+      "bytes": 1737,
+      "sha256": "f512066ca75cc9e038733fcc4894c800e0e574bac7b168efb90a4a0e1d9429be"
+    },
+    {
+      "path": "DESIGN.md",
+      "bytes": 7104,
+      "sha256": "cf9a30a52c003d50381a4241ec35ca43d2235c7d709db568440c42ac18a2ab30"
+    },
+    {
+      "path": "HANDOFF.md",
+      "bytes": 7971,
+      "sha256": "681bfce05366c9ef6168603e1ab2ec848c64ed308b265a7983982eb4b479397d"
+    },
+    {
+      "path": "PRODUCT.md",
+      "bytes": 2559,
+      "sha256": "370dd80dd8acae7b5886534cec2bd962edea7811c81708345df8ac550dafb51a"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1270,
+      "sha256": "3822268e54ca01b4111f936614db6caf6d4360fba611818857cde5a8972af5b3"
+    },
+    {
+      "path": "Roots-presentation.html",
+      "bytes": 10905893,
+      "sha256": "35d5dff431f58a1439814b66d1e1e94ad6fb712d56fba20e57edb5ccaa67ee5f"
+    },
+    {
+      "path": "START-HERE.html",
+      "bytes": 2116,
+      "sha256": "29b6915304e883cdc749bd24af6b3719412c324a7de4d0af769dfbb4f076b22e"
+    },
+    {
+      "path": "index.html",
+      "bytes": 8568,
+      "sha256": "c6235c739876e1f84984aa7d515ac3e6f6786930de460e2b4e0ba8d3b515dfef"
+    },
+    {
+      "path": "mockups/01-farmer-home.png",
+      "bytes": 1842527,
+      "sha256": "c7a21a36ea10523036cd6f7a92722ce7242d1c44da804673d4f4087ceb285316"
+    },
+    {
+      "path": "mockups/01-farmer-home.prompt.txt",
+      "bytes": 4963,
+      "sha256": "3725ced9e6d97b44e520b0817e5ed8bff3dc70698fb16089ed5c20cf9485244b"
+    },
+    {
+      "path": "mockups/02-share-hindi.png",
+      "bytes": 1388998,
+      "sha256": "11e3c89800050f51596ff24ed5322f170eb9e2c94a4c0baf9203036d90e435c6"
+    },
+    {
+      "path": "mockups/02-share-hindi.prompt.txt",
+      "bytes": 3834,
+      "sha256": "7a2cb9159cc0619b5c1180def5c861c773889782677b79ac2eef9b763493d030"
+    },
+    {
+      "path": "mockups/03-home-english.png",
+      "bytes": 1870538,
+      "sha256": "91d45f105feaaeb5ee455693092fa247247bbab36ad91931136aaad3c27f6223"
+    },
+    {
+      "path": "mockups/03-home-english.prompt.txt",
+      "bytes": 2259,
+      "sha256": "6f17549f8dde1f9098b941ee5274836f14989a173ec3e62e34960f2d48a140e8"
+    },
+    {
+      "path": "mockups/04-share-english.png",
+      "bytes": 1328050,
+      "sha256": "fded4ba73f15a3765a097a59e64c4c0de3da22dcdca3645e988c3b8980dbe743"
+    },
+    {
+      "path": "mockups/04-share-english.prompt.txt",
+      "bytes": 2128,
+      "sha256": "d33009a072a84195cae22568600b0d66b899269ceac19bbcdc8c6f62f1af91f9"
+    },
+    {
+      "path": "mockups/05-admin-english.png",
+      "bytes": 1743305,
+      "sha256": "31b680c4f061954c2eb37871e17ec83a45b367e452fa1ff8a08ec0d427a4c074"
+    },
+    {
+      "path": "mockups/05-admin-english.prompt.txt",
+      "bytes": 4327,
+      "sha256": "ad1741363170dc7545ce9cf60b6b1779a7130b3ae4dd89417c61a4c9fd532eb5"
+    }
+  ]
+}

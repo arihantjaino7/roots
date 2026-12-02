@@ -1,0 +1,13 @@
+Use case: text-localization / ui-mockup.
+Input image: EDIT TARGET is the provided Hindi "roots" Android sharing screen. Make its primary ENGLISH version. Preserve the original overall portrait layout, pale ivory ground, deep forest-green lettering, fresh lime primary send button, clear big camera target, huge microphone symbol, whitespace, soft white panels, crop chips, simple line icons, status bar and gesture handle. No device frame, no board, no outer text, no web UI. ONE straight-on portrait screen only, same aspect ratio as reference. This is a static high-fidelity app concept.
+Replace every piece of Hindi with the following English, using a clean beautiful readable humanist sans, never serif. Adapt type sizing and wraps so there is clear breathing room. Keep 48dp touch targets, no little dense form fields. This screen shows its empty state, so no actual photo, no fake recording or waveform.
+Top app bar: back arrow and title "Share your experience". Keep title on one line by using the proper title size, not huge headline size. Right language pill globe "English".
+Main headline on two short large lines "What's new" then "on your farm?"
+Supporting sentence: "Take a photo. Tell your story. That's it."
+Big pale mint camera target: large outlined camera icon, bold primary label "Take a photo", smaller secondary image icon plus "or choose from gallery".
+White voice panel with prominent mic icon: main label "Tell your story", short secondary line "No typing needed".
+Optional crop selection heading: "Which crop?" Three soft rounded chips, wheat/rice/sprout icons with "Wheat", "Rice", "Other". Wheat selected lime.
+Reassurance row with small outline shield-check: "Your post appears after a quick review."
+One wide lime primary button with paper-plane icon: "Send for review".
+Small support row: headphones icon plus "Need help? Listen".
+No bottom navigation on this focused task screen. Keep everything visible above the Android gesture area. No Hindi characters left. No spelling mistakes, duplicate actions, icons or paragraphs. Premium, warm, instantly understandable, minimal farmer-friendly design.

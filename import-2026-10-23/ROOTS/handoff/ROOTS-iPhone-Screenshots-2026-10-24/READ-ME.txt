@@ -1,0 +1,7 @@
+ROOTS — iPhone-layout screenshots, 24 October 2026
+
+17 individual screenshots plus 2 overview boards. Captured from the latest Flutter UI and presented inside the project's existing illustrative iPhone frame, with Dynamic Island, status bar and home indicator. UI was rendered at the exact 430 x 839 frame content size.
+
+Includes welcome, login, register, home/story peek, crops, crop stories, lease/borrow, offer equipment, general notifications, government schemes, friends, sharing, saved stories, profile, Beej chat, Hindi home and admin.
+
+These are presentation frames, not physical iOS device screenshots. The app remains a local frontend demo; live scheme updates and actual chatbot replies are not connected.

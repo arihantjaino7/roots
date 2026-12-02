@@ -1,0 +1,7 @@
+#!/bin/sh
+# Project-local workaround: the installed linker cannot read the macOS 27 SDK.
+# Scope this shim to Flutter tests; it never changes the selected system SDK.
+case "$*" in
+  '--show-sdk-path --sdk macosx') echo /Library/Developer/CommandLineTools/SDKs/MacOSX15.4.sdk ;;
+  *) exec /usr/bin/xcrun "$@" ;;
+esac

@@ -1,0 +1,27 @@
+ROOTS — Latest UI screenshots
+Captured 24 October 2026 from the existing Flutter project.
+
+17 individual PNG screenshots, each 1170 x 2700 pixels, plus two labelled overview boards.
+Open OVERVIEW-1-main-features.png first for the new features.
+Open OVERVIEW-2-farmer-journey.png for onboarding and other core flows.
+
+01 Welcome
+02 Simple mobile login
+03 Farmer registration
+04 Home, search layout, photo categories and next-story peek
+05 Crops picker
+06 Wheat-filtered story deck
+07 Lease / Borrow with local request feedback
+08 Offer an item form
+09 General notifications
+10 Government schemes section
+11 Add friends
+12 Share experience with a sample voice note
+13 Saved stories
+14 Profile and language option
+15 Beej chat-layout sheet
+16 Hindi farmer home
+17 Admin review queue
+
+These are captures of actual Flutter UI, not regenerated design mockups.
+The app is a frontend demo: requests, friends, saved stories and moderation use session-only sample data. Government scheme updates and chatbot replies are not connected. Search is a layout placeholder. These screenshots do not represent a native iOS or Android device run.

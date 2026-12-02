@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-21T11:21:56.300398+00:00",
+  "title": "Design System: ROOTS static mobile concepts",
+  "extensions": {
+    "colorMeta": {
+      "forest-ink": {
+        "role": "primary",
+        "displayName": "Forest Ink",
+        "tonalRamp": [
+          "oklch(15% 0.06 160)",
+          "oklch(27% 0.06 160)",
+          "oklch(39% 0.06 160)",
+          "oklch(51% 0.06 160)",
+          "oklch(63% 0.06 160)",
+          "oklch(75% 0.06 160)",
+          "oklch(87% 0.06 160)",
+          "oklch(95% 0.06 160)"
+        ]
+      },
+      "leaf-action": {
+        "role": "primary",
+        "displayName": "Leaf Action",
+        "tonalRamp": [
+          "oklch(15% 0.12 125)",
+          "oklch(27% 0.12 125)",
+          "oklch(39% 0.12 125)",
+          "oklch(51% 0.12 125)",
+          "oklch(63% 0.12 125)",
+          "oklch(75% 0.12 125)",
+          "oklch(87% 0.12 125)",
+          "oklch(95% 0.12 125)"
+        ]
+      },
+      "ivory-ground": {
+        "role": "neutral",
+        "displayName": "Ivory Ground",
+        "tonalRamp": [
+          "oklch(15% 0.009 110)",
+          "oklch(27% 0.009 110)",
+          "oklch(39% 0.009 110)",
+          "oklch(51% 0.009 110)",
+          "oklch(63% 0.009 110)",
+          "oklch(75% 0.009 110)",
+          "oklch(87% 0.009 110)",
+          "oklch(95% 0.009 110)"
+        ]
+      },
+      "white-surface": {
+        "role": "neutral",
+        "displayName": "White Surface",
+        "tonalRamp": [
+          "oklch(15% 0.001 110)",
+          "oklch(27% 0.001 110)",
+          "oklch(39% 0.001 110)",
+          "oklch(51% 0.001 110)",
+          "oklch(63% 0.001 110)",
+          "oklch(75% 0.001 110)",
+          "oklch(87% 0.001 110)",
+          "oklch(95% 0.001 110)"
+        ]
+      },
+      "pale-leaf": {
+        "role": "neutral",
+        "displayName": "Pale Leaf",
+        "tonalRamp": [
+          "oklch(15% 0.035 125)",
+          "oklch(27% 0.035 125)",
+          "oklch(39% 0.035 125)",
+          "oklch(51% 0.035 125)",
+          "oklch(63% 0.035 125)",
+          "oklch(75% 0.035 125)",
+          "oklch(87% 0.035 125)",
+          "oklch(95% 0.035 125)"
+        ]
+      },
+      "quiet-text": {
+        "role": "neutral",
+        "displayName": "Quiet Text",
+        "tonalRamp": [
+          "oklch(15% 0.025 175)",
+          "oklch(27% 0.025 175)",
+          "oklch(39% 0.025 175)",
+          "oklch(51% 0.025 175)",
+          "oklch(63% 0.025 175)",
+          "oklch(75% 0.025 175)",
+          "oklch(87% 0.025 175)",
+          "oklch(95% 0.025 175)"
+        ]
+      },
+      "selected-forest": {
+        "role": "primary",
+        "displayName": "Selected Forest",
+        "tonalRamp": [
+          "oklch(15% 0.055 155)",
+          "oklch(27% 0.055 155)",
+          "oklch(39% 0.055 155)",
+          "oklch(51% 0.055 155)",
+          "oklch(63% 0.055 155)",
+          "oklch(75% 0.055 155)",
+          "oklch(87% 0.055 155)",
+          "oklch(95% 0.055 155)"
+        ]
+      },
+      "quiet-chip": {
+        "role": "neutral",
+        "displayName": "Quiet Chip",
+        "tonalRamp": [
+          "oklch(15% 0.009 110)",
+          "oklch(27% 0.009 110)",
+          "oklch(39% 0.009 110)",
+          "oklch(51% 0.009 110)",
+          "oklch(63% 0.009 110)",
+          "oklch(75% 0.009 110)",
+          "oklch(87% 0.009 110)",
+          "oklch(95% 0.009 110)"
+        ]
+      },
+      "review-amber": {
+        "role": "secondary",
+        "displayName": "Review Amber",
+        "tonalRamp": [
+          "oklch(15% 0.09 65)",
+          "oklch(27% 0.09 65)",
+          "oklch(39% 0.09 65)",
+          "oklch(51% 0.09 65)",
+          "oklch(63% 0.09 65)",
+          "oklch(75% 0.09 65)",
+          "oklch(87% 0.09 65)",
+          "oklch(95% 0.09 65)"
+        ]
+      },
+      "review-cream": {
+        "role": "secondary",
+        "displayName": "Review Cream",
+        "tonalRamp": [
+          "oklch(15% 0.04 85)",
+          "oklch(27% 0.04 85)",
+          "oklch(39% 0.04 85)",
+          "oklch(51% 0.04 85)",
+          "oklch(63% 0.04 85)",
+          "oklch(75% 0.04 85)",
+          "oklch(87% 0.04 85)",
+          "oklch(95% 0.04 85)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Approximate raster hierarchy at a normalized 393px reference width; family unresolved."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Approximate raster hierarchy at a normalized 393px reference width; family unresolved."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Approximate raster hierarchy at a normalized 393px reference width; family unresolved."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Approximate raster hierarchy at a normalized 393px reference width; family unresolved."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Approximate raster hierarchy at a normalized 393px reference width; family unresolved."
+      }
+    },
+    "shadows": [],
+    "motion": [],
+    "breakpoints": [],
+    "evidence": {
+      "scope": "Delivered static concept images, not implemented UI or an Android build. No approved implementation comp.",
+      "primary": [
+        "mockups/03-home-english.png",
+        "mockups/04-share-english.png",
+        "mockups/05-admin-english.png"
+      ],
+      "companions": [
+        "mockups/01-farmer-home.png",
+        "mockups/02-share-hindi.png"
+      ],
+      "measurementStatus": "Visual estimates; source images 853\u00d71844; dimensions normalized to 393px reference width.",
+      "rampStatus": "Synthesized OKLCH panel preview ramps; not observed raster colors or approved production palette.",
+      "componentStatus": "Approximate self-contained static reconstructions, not app components. Browser sans-serif is a preview fallback, not a selected product font. Interaction states are unresolved.",
+      "notCanonized": "iOS-like device chrome in Android concept framing; raster typography variations; unverified contrast and touch dimensions."
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Action \u2014 concept reconstruction",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Static visual preview of the wide lime action; no implemented states.",
+      "html": "<div class=\"ds-action\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h4l2-3h4l2 3h4v13H4z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg><span>Share your experience</span></div>",
+      "css": ".ds-action{display:flex;align-items:center;justify-content:center;gap:16px;padding:16px 20px;background:#cbf675;color:#012f21;border-radius:18px;font:700 18px sans-serif;}"
+    },
+    {
+      "name": "Selected Filter \u2014 concept reconstruction",
+      "kind": "chip",
+      "refersTo": "chip-selected-filter",
+      "description": "Dark selected capsule for browsing or review queues.",
+      "html": "<span class=\"ds-filter\">All</span>",
+      "css": ".ds-filter{display:inline-block;padding:12px 28px;border-radius:999px;background:#20523c;color:#fefefe;font:400 16px sans-serif;}"
+    },
+    {
+      "name": "Crop Badge \u2014 concept reconstruction",
+      "kind": "chip",
+      "refersTo": "chip-crop",
+      "description": "Pale crop identity capsule shown on story cards.",
+      "html": "<span class=\"ds-crop\">Wheat</span>",
+      "css": ".ds-crop{display:inline-block;padding:10px 18px;border-radius:999px;background:#f0fde7;color:#012f21;font:400 16px sans-serif;}"
+    },
+    {
+      "name": "Story Card \u2014 concept reconstruction",
+      "kind": "card",
+      "refersTo": "card-story",
+      "description": "Text-only preview of the card shell; the source images supply the defining photography.",
+      "html": "<article class=\"ds-story\"><strong>Mohan Singh</strong><p class=\"ds-meta\">Vidisha \u00b7 2 hours ago</p><h3>A fuller harvest, this season.</h3><p>A little experience from my wheat field.</p></article>",
+      "css": ".ds-story{padding:16px;border-radius:16px;background:#fefefe;color:#012f21;font:400 16px sans-serif;}.ds-story strong,.ds-story h3{font-size:20px;}.ds-story p{margin:10px 0;}.ds-meta{color:#3d5a55;}"
+    },
+    {
+      "name": "Photo Entry \u2014 concept reconstruction",
+      "kind": "custom",
+      "refersTo": "target-photo",
+      "description": "Static pale camera target; does not take or upload a photo.",
+      "html": "<div class=\"ds-photo\"><svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 7h4l2-3h4l2 3h4v13H4z\"/><circle cx=\"12\" cy=\"13\" r=\"4\"/></svg><strong>Take a photo</strong><span>or choose from gallery</span></div>",
+      "css": ".ds-photo{display:flex;flex-direction:column;align-items:center;gap:16px;padding:42px 16px;background:#f0fde7;color:#012f21;border:1px dashed #a3db61;border-radius:16px;font:400 16px sans-serif;}.ds-photo svg{width:72px;height:72px;}.ds-photo strong{font-size:24px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Village photo album",
+    "overview": "Welcoming farm photography, quiet ivory surfaces, forest lettering, and lime actions make the concepts approachable for farmers with limited literacy. The main layouts are English; Hindi companions preserve the same hierarchy.\n\nEvidence: `mockups/03-home-english.png`, `04-share-english.png`, and `05-admin-english.png`; companions: `01-farmer-home.png` and `02-share-hindi.png`. These are static raster concepts. ROOTS is provisional; no implementation comp is approved. The HTML gallery is a presentation shell, not an app or Android build.\n\n**All frontmatter values are visual concept estimates**, not implemented code tokens. Color swatches approximate recurring raster colors. Dimensions are normalized from the 853px-wide images to a 393px reference canvas, not Android dp or verified touch targets. Typography families, exact weights, and line heights remain unresolved.",
+    "keyCharacteristics": [
+      "Large natural farm photographs and visible human context.",
+      "Deep green text, ivory ground, white cards, and lime actions.",
+      "Generous rounded controls with familiar outline icons and explicit words.",
+      "Matching English and Hindi hierarchy with room for text to reflow."
+    ],
+    "rules": [
+      {
+        "name": "The Action Leaf Rule",
+        "body": "Use the lime family for the major action and active choices, as the images do; keep descriptive story content on quiet surfaces.",
+        "section": "colors"
+      },
+      {
+        "name": "The Words With Icons Rule",
+        "body": "Pair core photo, voice, listening, crop, navigation, and review actions with readable words; the images use both forms together.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "**Do** keep natural farm photographs large and visually dominant.",
+      "**Do** retain clear words beside the principal outline icons.",
+      "**Do** preserve the same visual hierarchy across English and Hindi while allowing text to reflow.",
+      "**Do** label review status in words as well as color.",
+      "**Do** treat the recorded sizes and swatches as estimates until implementation verifies them."
+    ],
+    "donts": [
+      "**Don't** substitute dense dashboard chrome for the observed photo-led content hierarchy.",
+      "**Don't** present these previews as working controls or an Android build.",
+      "**Don't** infer tested accessibility, interaction states, responsive rules, or approved implementation choices from raster images."
+    ]
+  }
+}

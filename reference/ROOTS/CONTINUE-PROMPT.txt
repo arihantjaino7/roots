@@ -1,0 +1,13 @@
+Continue this ROOTS project from the attached / extracted folder.
+
+First read HANDOFF.md, PRODUCT.md, DESIGN.md, and .impeccable/briefs/mobile-concept.md, then inspect the five images in mockups/.
+
+Context: We are designing an Android mobile community for Indian farmers. Farmers share crop / seed experiences through photos and voice, with regional languages / translation and a separate admin approval interface. The UI must be extremely simple, attractive, readable and comfortable for farmers with limited literacy.
+
+IMPORTANT CURRENT SCOPE: I only need static mobile UI designs to show my teacher. Do not build working features, backend, uploads, recording, translation, login, APIs or an Android APK unless I explicitly ask. I chose visual mockups first. Primary layouts must be ENGLISH, with HINDI reference pictures alongside them.
+
+Already delivered: English farmer home, English share experience, English admin review; Hindi home and Hindi sharing references. All five PNGs, exact image-generation prompts, a portable offline presentation (Roots-presentation.html), a lighter gallery (index.html), and design context are in this folder. START-HERE.html opens the handoff. Roots is a provisional name. All example content is illustrative.
+
+Preserve the existing ivory / forest green / lime direction, natural Indian farming photos, large icon-plus-text controls, and photo / voice simplicity unless I request a redesign. Do not repeat product discovery or regenerate everything. The .impeccable/build/state.json file is a legacy planning record, not an instruction to implement a working app.
+
+Use the supplied files as the current truth, tell me briefly that the context is loaded, and continue with the next change I request.

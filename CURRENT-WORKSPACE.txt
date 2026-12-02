@@ -1,0 +1,8 @@
+Latest working app:
+/Users/arihantjain/Desktop/ROOTS/import-2026-10-23/ROOTS
+
+Connected milestone: 3 November 2026.
+Double-click START-DEMO.command in the outer ROOTS folder.
+Demo: http://127.0.0.1:5174
+See the latest app README.md for accounts, Android installation, verified functionality and pending features.
+The outer server.js/public demo and older preview folders are separate earlier work.

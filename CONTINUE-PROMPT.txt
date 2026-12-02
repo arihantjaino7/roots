@@ -1,0 +1,13 @@
+Attached ZIP mera existing ROOTS Flutter + Dart project hai. ZIP ko poora extract karke andar ke ROOTS folder ko workspace banao. Scratch se recreate mat karna.
+
+Sabse pehle root HANDOFF.md, EASY-START.txt, README.md aur docs/DESIGN-ORGANIC.md padho. Current board design/organic-v2/roots-organic-board.png aur latest iPhone screenshot verification/iphone-dynamic-island.png dekho. reference/ ke notes purani history hain; root handoff aur meri latest instructions current scope hain.
+
+Pehle isi state ko chalao. preview/ mein ready web build aur preview/iphone-preview.html mein Dynamic Island wala iPhone presentation frame included hai. Python 3 ho toh Windows par `py -3 tools/serve_preview.py --iphone --open`, Mac/Linux par `python3 tools/serve_preview.py --iphone --open` chalao. Open-iPhone.cmd / Open-iPhone.command bhi diye hain. Printed local URL open karke app visually verify karo. Preview ko file:// se mat chalao. Purane laptop ka server transfer nahi hota.
+
+Project Indian farmers ke liye frontend demo hai. Cream #F5EBD8, forest green #29441F, lime #E0EB98, bade buttons, kam typing, Hindi/English aur existing five screens preserve karo. Login, register, sharing, saved stories aur admin moderation abhi memory-only demo hain. Bina meri next request ke backend, features, redesign ya image regeneration mat karna. iPhone frame browser mockup hai; actual iOS build/device run nahi hua hai.
+
+Editing ke liye existing SDK inspect karo. Missing ho toh official Flutter 3.47.7 stable / Dart 3.13.5 is laptop ke OS/processor ke mutabik setup karo; .tooling/flutter supported hai. Mac ka installed SDK/cache ZIP mein intentionally nahi hai. pubspec.lock preserve karke `flutter --no-version-check pub get --enforce-lockfile`, analyze aur existing tests `flutter --no-version-check test test/app_test.dart tools/export_screens_test.dart` chalao. Mac/Linux ke liye run.sh included hai. Na pub upgrade chalao, na flutter create . sirf project kholne ke liye. Python missing ho toh preview ke liye Python 3 setup karo.
+
+Last verified: Apple Silicon Mac par Flutter 3.47.7 / Dart 3.13.5, analyzer clean, 18 existing checks passed, browser mein iPhone frame aur app verified. Android SDK/full Xcode absent the; Android/iOS build verified nahi hua. Is laptop par jo sach mein run hua hai wahi report karo.
+
+Preview ready hone par short status do, phir meri next change ka wait karke isi project se continue karo.

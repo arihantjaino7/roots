@@ -1,0 +1,115 @@
+{
+  "posts": [
+    {
+      "id": "p1",
+      "author": "u1",
+      "name": "Gurpreet Singh",
+      "place": "Ludhiana, Punjab",
+      "crop": "Wheat",
+      "lang": "pa",
+      "text": "ਇਸ ਵਾਰ ਮੈਂ ਕਣਕ ਦੀ ਬਿਜਾਈ 10 ਨਵੰਬਰ ਤੋਂ ਪਹਿਲਾਂ ਕੀਤੀ ਅਤੇ 4 ਵਾਰ ਪਾਣੀ ਦਿੱਤਾ। ਝਾੜ ਪਿਛਲੇ ਸਾਲ ਨਾਲੋਂ ਵਧੀਆ ਰਿਹਾ।",
+      "translations": {
+        "hi": "इस बार मैंने गेहूं की बुवाई 10 नवंबर से पहले की और 4 बार पानी दिया। पैदावार पिछले साल से अच्छी रही।",
+        "en": "This time I sowed wheat before 10 November and irrigated 4 times. The yield was better than last year."
+      },
+      "photo": null,
+      "status": "approved",
+      "likes": 24,
+      "createdAt": "2026-11-01T16:06:07.536Z"
+    },
+    {
+      "id": "p2",
+      "author": "u2",
+      "name": "Sunita Patil",
+      "place": "Nashik, Maharashtra",
+      "crop": "Onion",
+      "lang": "mr",
+      "text": "ठिबक सिंचन लावल्यावर कांद्याला निम्मंच पाणी लागलं आणि सगळं पीक एकसारखं वाढलं.",
+      "translations": {
+        "hi": "ड्रिप सिंचाई लगाने के बाद प्याज़ में आधा ही पानी लगा और पूरी फसल एक जैसी बढ़ी।",
+        "en": "After installing drip irrigation the onion crop needed only half the water and grew evenly."
+      },
+      "photo": null,
+      "status": "approved",
+      "likes": 41,
+      "createdAt": "2026-10-30T16:06:07.536Z"
+    },
+    {
+      "id": "p3",
+      "author": "u3",
+      "name": "Ramesh Yadav",
+      "place": "Barabanki, Uttar Pradesh",
+      "crop": "Rice",
+      "lang": "en",
+      "text": "I mixed neem cake into the soil at transplanting. Stem borer attacks were much lower this season.",
+      "translations": {
+        "hi": "धान की रोपाई के समय मैंने मिट्टी में नीम की खली मिलाई। इस मौसम तना छेदक का हमला काफ़ी कम रहा।"
+      },
+      "photo": null,
+      "status": "approved",
+      "likes": 17,
+      "createdAt": "2026-10-27T16:06:07.536Z"
+    },
+    {
+      "id": "p4",
+      "author": "u4",
+      "name": "Lakshmi Reddy",
+      "place": "Guntur, Andhra Pradesh",
+      "crop": "Chilli",
+      "lang": "te",
+      "text": "వరుసల మధ్య పసుపు రంగు జిగురు అట్టలు పెట్టాను. రెండు వారాల్లో తామర పురుగులు తగ్గాయి.",
+      "translations": {
+        "hi": "मैंने कतारों के बीच पीले चिपचिपे जाल लगाए। दो हफ़्तों में थ्रिप्स कम हो गए।",
+        "en": "I placed yellow sticky traps between the rows. Thrips came down within two weeks."
+      },
+      "photo": null,
+      "status": "pending",
+      "likes": 0,
+      "createdAt": "2026-11-03T11:06:07.536Z"
+    },
+    {
+      "id": "p5",
+      "author": "u5",
+      "name": "Murugan K.",
+      "place": "Thanjavur, Tamil Nadu",
+      "crop": "Rice",
+      "lang": "ta",
+      "text": "இந்த முறை SRI முறையில் நாற்று நட்டேன். குறைவான நாற்றுகள், அகலமான இடைவெளி. கிளைகள் வலுவாக உள்ளன.",
+      "translations": {
+        "hi": "इस मौसम मैंने SRI विधि आज़माई: एक जगह कम पौध और ज़्यादा दूरी। कल्ले मज़बूत दिख रहे हैं।",
+        "en": "This season I tried the SRI method: fewer seedlings per hill and wider spacing. Tillers look strong."
+      },
+      "photo": null,
+      "status": "pending",
+      "likes": 0,
+      "createdAt": "2026-11-02T14:06:07.536Z"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "name": "Harjinder Kaur",
+      "place": "Bathinda, Punjab",
+      "crop": "Cotton",
+      "createdAt": "2026-11-02T20:06:07.536Z",
+      "text": "Leaves are curling and turning yellow at the edges. What should I spray?",
+      "answers": [
+        {
+          "id": "a1",
+          "name": "Ramesh Yadav",
+          "text": "Check for whitefly under the leaf first. Yellow sticky traps helped me before I sprayed anything.",
+          "createdAt": "2026-11-03T04:06:07.536Z"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "name": "Mahesh Gowda",
+      "place": "Mandya, Karnataka",
+      "crop": "Sugarcane",
+      "createdAt": "2026-10-31T18:06:07.536Z",
+      "text": "How many days gap between irrigations in summer for ratoon cane?",
+      "answers": []
+    }
+  ]
+}

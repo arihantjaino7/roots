@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOTS · Android presentation</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e7e4dc;color:#29441f;font-family:Roboto,'Google Sans','Segoe UI',system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100svh;overflow:hidden}
+.stage{position:relative;flex:none}
+/* Pixel-class phone: 412 x 915 dp screen, thin even bezel, punch-hole camera, gesture navigation */
+.phone{position:absolute;top:0;left:0;width:432px;height:935px;padding:10px;background:#1b1c1b;border-radius:52px;transform-origin:top left;box-shadow:0 25px 55px #26322138,inset 0 0 0 2px #6d706b,inset 0 0 0 4px #2b2d2a}
+.screen{position:relative;width:412px;height:915px;border-radius:42px;background:#f5ebd8;overflow:hidden;display:flex;flex-direction:column}
+.status{flex:none;height:32px;position:relative;color:#172015;font-size:14px;font-weight:500;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px}
+.punch{position:absolute;left:50%;top:9px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#0a0b0c;box-shadow:inset 0 0 0 4px #15181d}
+.indicators{display:flex;align-items:center;gap:6px}
+iframe{flex:1 1 auto;display:block;border:0;width:412px;background:#f5ebd8}
+.nav{flex:none;height:24px;display:flex;align-items:center;justify-content:center}
+.pill{width:108px;height:4px;border-radius:2px;background:#172015;opacity:.85}
+.key{position:absolute;right:-3px;width:3px;background:#4f524d;border-radius:0 3px 3px 0}
+.power{top:190px;height:64px}.volume{top:290px;height:118px}
+.caption{position:absolute;left:0;right:0;bottom:-26px;text-align:center;font-size:11px;letter-spacing:.2px;color:#4d5a47}
+</style>
+<main class="stage" aria-label="ROOTS web app inside an illustrative Android phone frame">
+ <div class="phone">
+  <i class="key power"></i><i class="key volume"></i>
+  <div class="screen">
+   <div class="status" aria-hidden="true">
+    <span id="clock">9:41</span>
+    <i class="punch"></i>
+    <div class="indicators">
+     <svg width="15" height="12" viewBox="0 0 24 18" fill="currentColor"><path d="M12 18 0 5.5A17 17 0 0 1 24 5.5z"/></svg>
+     <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M16 0v16H0z"/></svg>
+     <svg width="9" height="15" viewBox="0 0 10 17" fill="currentColor"><rect x="3" y="0" width="4" height="2" rx=".5"/><rect x="0" y="2" width="10" height="15" rx="2"/></svg>
+    </div>
+   </div>
+   <iframe src="./index.html" title="ROOTS app"></iframe>
+   <div class="nav" aria-hidden="true"><div class="pill"></div></div>
+  </div>
+ </div>
+ <div class="caption">ROOTS · Android phone preview (412 × 915 dp)</div>
+</main>
+<script>
+function fit(){const s=Math.min((innerWidth-48)/432,(innerHeight-68)/935,1);document.querySelector('.phone').style.transform=`scale(${s})`;const stage=document.querySelector('.stage');stage.style.width=`${432*s}px`;stage.style.height=`${935*s}px`;}
+function tick(){const d=new Date();document.getElementById('clock').textContent=d.getHours()+':'+String(d.getMinutes()).padStart(2,'0');}
+addEventListener('resize',fit);fit();tick();setInterval(tick,30000);
+</script>
+</html>

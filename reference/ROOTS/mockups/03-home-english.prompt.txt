@@ -1,0 +1,16 @@
+Use case: text-localization / ui-mockup.
+Input image: EDIT TARGET is the supplied Hindi "roots" Android farmer app home screenshot. Create an ENGLISH version. Preserve the exact existing screen composition, sprout roots logo, ivory background, forest-green lettering, lime sharing button, realistic Indian farmer hero photograph, wheat-hand post photograph, Indian author avatar, soft rounded corners, line icons, Android status bar and gesture bar, and generous visual simplicity. This is a high-fidelity static mobile layout only. Keep the portrait aspect ratio, straight-on flat app screenshot, no phone frame, no board or surrounding headings.
+Change ALL Hindi UI wording to the ENGLISH copy below, adapting letter size and line breaks to fit naturally, without changing the region order or adding new content. Typography: beautifully crafted modern humanist sans, medium-weight readable body, friendly semibold headings; NO serif. The English should have breathing room, 16px minimum body at 432px logical width and 48dp touch targets.
+Top: brand "roots". Language pill with globe: "English". Notification bell.
+Greeting: "Namaste, Ramesh ji" on one line if possible. Location: "Sehore, Madhya Pradesh". Sun and "28°".
+Hero photo text on left, farmer still on right: large two-line heading "Farm stories." then "Shared wisdom." Supporting line: "Learn. Share. Grow together."
+Wide lime primary action with camera icon: "Share your experience", microphone at right.
+Feed heading: "From the community", speaker pill: "Listen".
+Four crop filter pills: "All", "Wheat", "Rice", "Vegetables", with All selected dark green.
+Post: "Mohan Singh"; secondary "Vidisha · 2 hours ago"; crop tag "Wheat".
+Keep the large beautiful wheat photograph.
+Post headline: "A fuller harvest, this season."
+Post short body: "A little experience from my wheat field."
+Post footer: heart and "24", comment and "8", speaker pill "Listen", bookmark icon.
+Bottom navigation, four destinations with icons: "Home", "My crops", "Saved", "Me". Home selected with a pale lime capsule.
+Do not leave any Hindi text anywhere. No gibberish. Entire screen and bottom navigation visible, no overlapping or clipped text. Preserve the reference's premium native warmth and clear primary action.

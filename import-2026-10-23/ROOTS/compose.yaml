@@ -1,0 +1,39 @@
+# Optional MySQL deployment for development. Local demo needs no Docker.
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: roots
+      MYSQL_USER: roots
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Set MYSQL_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+    volumes: [roots-mysql:/var/lib/mysql]
+    healthcheck:
+      test: [CMD-SHELL, 'MYSQL_PWD="$$MYSQL_ROOT_PASSWORD" mysqladmin ping -h localhost --silent']
+      interval: 5s
+      timeout: 5s
+      retries: 30
+  ai:
+    build: ./ai-service
+  api:
+    build: ./backend
+    depends_on:
+      mysql: {condition: service_healthy}
+      ai: {condition: service_started}
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      ROOTS_BIND_ADDRESS: 0.0.0.0
+      # demo = fixed codes and seeded accounts; only acceptable because the port is published on 127.0.0.1.
+      # Set ROOTS_PROFILE=prod (any non-demo value) plus the ROOTS_SMS_* values to use real SMS delivery.
+      SPRING_PROFILES_ACTIVE: ${ROOTS_PROFILE:-demo}
+      ROOTS_ALLOW_DEMO_NON_LOOPBACK: "true"
+      ROOTS_SMS_URL: ${ROOTS_SMS_URL:-}
+      ROOTS_SMS_TOKEN: ${ROOTS_SMS_TOKEN:-}
+      ROOTS_SMS_SENDER: ${ROOTS_SMS_SENDER:-ROOTS}
+      ROOTS_BOOTSTRAP_ADMIN_PHONE: ${ROOTS_BOOTSTRAP_ADMIN_PHONE:-}
+      DB_URL: jdbc:mysql://mysql:3306/roots?useUnicode=true&characterEncoding=UTF-8&serverTimezone=UTC&allowPublicKeyRetrieval=true&useSSL=false
+      DB_USER: roots
+      DB_PASSWORD: ${MYSQL_PASSWORD}
+      AI_URL: http://ai:8001
+volumes:
+  roots-mysql:

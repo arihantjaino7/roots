@@ -1,0 +1,19 @@
+.tooling/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+android/.gradle/
+android/local.properties
+*.iml
+.idea/
+verification/*.log
+
+
+.DS_Store
+**/.DS_Store
+
+# >100MB, exceeds GitHub file limit (rebuildable debug APK)
+import-2026-10-23/ROOTS/deliverables/ROOTS-progress-debug.apk

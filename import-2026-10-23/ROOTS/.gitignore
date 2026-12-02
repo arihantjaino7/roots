@@ -1,0 +1,21 @@
+.tooling/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+build/
+coverage/
+android/.gradle/
+android/local.properties
+*.iml
+.idea/
+verification/*.log
+
+
+# Connected demo runtime
+backend/target/
+backend/data/
+.run/
+.env
+ai-service/__pycache__/
+ai-service/.pytest_cache/
