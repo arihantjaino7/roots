@@ -1,0 +1,23 @@
+{
+  "schema_version": 3, "diagram_type": "lifecycle",
+  "meta": { "title": "ROOTS · Experience review lifecycle", "locale": "en", "output": ".archify/lifecycle-roots-post-20261204-064503/roots-post-lifecycle.html", "quality_profile": "showcase", "repository": { "url": "https://github.com/arihantjaino7/roots.git", "provider": "github", "revision": "75a2d68c2e586370e3b6665aecdaa8e4d7016250" } },
+  "mainPath": ["pending", "approved"],
+  "states": [
+    { "id": "pending", "type": "waiting", "label": "Pending", "sublabel": "private: farmer + admin only", "tag": "status=pending", "step": "01",
+      "sources": [ { "path": "import-2026-10-23/ROOTS/backend/src/main/java/in/roots/api/RootsApi.java", "line": 144, "end_line": 151 } ] },
+    { "id": "approved", "type": "success", "label": "Approved", "sublabel": "visible in the community feed", "tag": "terminal", "step": "02",
+      "sources": [ { "path": "import-2026-10-23/ROOTS/backend/src/main/java/in/roots/api/RootsApi.java", "line": 141 }, { "path": "import-2026-10-23/ROOTS/backend/src/main/java/in/roots/api/RootsApi.java", "line": 190, "end_line": 197 } ] },
+    { "id": "changes", "type": "active", "label": "Changes asked", "sublabel": "admin gave a reason", "tag": "status=changes",
+      "sources": [ { "path": "import-2026-10-23/ROOTS/backend/src/main/java/in/roots/api/RootsApi.java", "line": 153, "end_line": 165 } ] }
+  ],
+  "transitions": [
+    { "id": "pending-approved", "from": "pending", "to": "approved", "label": "admin approves", "variant": "emphasis" },
+    { "id": "pending-changes", "from": "pending", "to": "changes", "label": "admin asks a change", "variant": "security" },
+    { "id": "changes-pending", "from": "changes", "to": "pending", "label": "farmer edits + resubmits" }
+  ],
+  "cards": [
+    { "dot": "emerald", "title": "Who can do what", "items": ["Any signed-in farmer creates a post; it starts as pending", "Only an admin can approve or ask for a change", "A change request must carry a reason"] },
+    { "dot": "rose", "title": "Guards", "items": ["Review works only while the post is pending; otherwise 409", "Approved posts cannot be edited (409)", "Only the owner can edit a post (403)"] },
+    { "dot": "cyan", "title": "Feed rule", "items": ["The feed and Saved list return only approved posts"] }
+  ]
+}

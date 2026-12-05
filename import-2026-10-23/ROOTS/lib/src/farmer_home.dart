@@ -30,9 +30,11 @@ class FarmerExperience {
     this.title,
     this.hindiTitle, {
     this.photo,
+    this.hasVideo = false,
   });
   final int id;
   final String? photo;
+  final bool hasVideo;
   final FarmerCrop crop;
   final String name, hindiName, title, hindiTitle;
 }
@@ -104,6 +106,9 @@ class FarmerHomeLayout extends StatefulWidget {
     this.initialCrop = 'all',
     this.experiences = farmerExperiences,
     this.onOpen,
+    this.onWeather,
+    this.onSchemes,
+    this.buildVideo,
   });
   final String name;
   final int shared;
@@ -114,6 +119,8 @@ class FarmerHomeLayout extends StatefulWidget {
   final String initialCrop;
   final List<FarmerExperience> experiences;
   final ValueChanged<int>? onOpen;
+  final VoidCallback? onWeather, onSchemes;
+  final Widget Function(int, Widget)? buildVideo;
 
   @override
   State<FarmerHomeLayout> createState() => _FarmerHomeLayoutState();
@@ -167,7 +174,14 @@ class _FarmerHomeLayoutState extends State<FarmerHomeLayout> {
         final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
         // A short screen / larger type may scroll the controls for access.
         // Experiences themselves always page horizontally, one at a time.
-        final needsScroll = bounds.maxHeight < (widget.onOpen == null ? 620 : 760) || textScale > 1.2;
+        final needsScroll =
+            bounds.maxHeight <
+                (widget.onWeather != null
+                    ? 820
+                    : widget.onOpen == null
+                    ? 620
+                    : 760) ||
+            textScale > 1.2;
         final content = Column(
           mainAxisSize: needsScroll ? MainAxisSize.min : MainAxisSize.max,
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -231,6 +245,31 @@ class _FarmerHomeLayoutState extends State<FarmerHomeLayout> {
                 ),
               ],
             ),
+            if (widget.onWeather != null && widget.onSchemes != null)
+              Padding(
+                padding: const EdgeInsets.only(top: 8),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: CommunityShortcut(
+                        label: c('Weather', 'मौसम'),
+                        icon: Icons.wb_sunny_outlined,
+                        onTap: widget.onWeather!,
+                        shortcutKey: 'weather-open',
+                      ),
+                    ),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: CommunityShortcut(
+                        label: c('Schemes', 'योजनाएँ'),
+                        icon: Icons.account_balance_outlined,
+                        onTap: widget.onSchemes!,
+                        shortcutKey: 'schemes-open',
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             if (widget.shared > 0)
               Padding(
                 padding: const EdgeInsets.only(top: 8),
@@ -411,29 +450,19 @@ class _FarmerHomeLayoutState extends State<FarmerHomeLayout> {
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     Expanded(
-                      child: GestureDetector(
-                        onTap: widget.onOpen == null
-                            ? null
-                            : () => widget.onOpen!(story.id),
-                        child: story.photo == null
-                            ? Image.asset(
-                                story.crop.photo,
-                                fit: BoxFit.cover,
-                                alignment: Alignment(0, story.crop.focusY),
-                                semanticLabel: c(
-                                  '${story.crop.english} farm photo',
-                                  '${story.crop.hindi} की खेती की फोटो',
-                                ),
-                              )
-                            : Image.memory(
-                                base64Decode(story.photo!.split(',').last),
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, _, _) => Image.asset(
-                                  story.crop.photo,
-                                  fit: BoxFit.cover,
-                                ),
-                              ),
-                      ),
+                      child: story.hasVideo && widget.buildVideo != null
+                          ? widget.buildVideo!(
+                              story.id,
+                              story.photo == null
+                                  ? const ColoredBox(color: wash)
+                                  : _storyImage(story, c),
+                            )
+                          : GestureDetector(
+                              onTap: widget.onOpen == null
+                                  ? null
+                                  : () => widget.onOpen!(story.id),
+                              child: _storyImage(story, c),
+                            ),
                     ),
                     Padding(
                       padding: const EdgeInsets.fromLTRB(15, 12, 8, 6),
@@ -448,13 +477,18 @@ class _FarmerHomeLayoutState extends State<FarmerHomeLayout> {
                             ),
                           ),
                           const SizedBox(height: 4),
-                          Text(
-                            c(story.title, story.hindiTitle),
-                            style: const TextStyle(
-                              fontSize: 20,
-                              height: 1.3,
-                              fontWeight: FontWeight.w500,
-                              letterSpacing: -.3,
+                          InkWell(
+                            onTap: story.hasVideo
+                                ? () => widget.onOpen?.call(story.id)
+                                : null,
+                            child: Text(
+                              c(story.title, story.hindiTitle),
+                              style: const TextStyle(
+                                fontSize: 20,
+                                height: 1.3,
+                                fontWeight: FontWeight.w500,
+                                letterSpacing: -.3,
+                              ),
                             ),
                           ),
                           Padding(
@@ -469,6 +503,11 @@ class _FarmerHomeLayoutState extends State<FarmerHomeLayout> {
                                           ? c(
                                               'Community example',
                                               'समुदाय का उदाहरण',
+                                            )
+                                          : story.hasVideo
+                                          ? c(
+                                              'Tap the title to read',
+                                              'पढ़ने के लिए शीर्षक दबाएँ',
                                             )
                                           : c(
                                               'Tap photo to read',
@@ -507,6 +546,23 @@ class _FarmerHomeLayoutState extends State<FarmerHomeLayout> {
               ),
             );
           },
+        );
+
+  Widget _storyImage(FarmerExperience story, Copy c) => story.photo == null
+      ? Image.asset(
+          story.crop.photo,
+          fit: BoxFit.cover,
+          alignment: Alignment(0, story.crop.focusY),
+          semanticLabel: c(
+            '${story.crop.english} farm photo',
+            '${story.crop.hindi} की खेती की फोटो',
+          ),
+        )
+      : Image.memory(
+          base64Decode(story.photo!.split(',').last),
+          fit: BoxFit.cover,
+          errorBuilder: (_, _, _) =>
+              Image.asset(story.crop.photo, fit: BoxFit.cover),
         );
 
   Widget _pager(int count, Copy c) => Padding(

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "ecff53d6-e0fb-4c5f-8772-7f2942aaff96",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/arihantjain/Desktop/ROOTS/.archify/architecture-roots-20261203-120000/candidate.json",
+  "output": "/Users/arihantjain/Desktop/ROOTS/.archify/architecture-roots-20261203-120000/roots-architecture.html",
+  "specification": {
+    "sha256": "249319c73a00f7eda6eb83a320fa472eb215b93cd7a32d79874efdc8bfca0fda",
+    "bytes": 5163
+  },
+  "artifact": {
+    "sha256": "81648efe8993658ee38205a29c6dd2c7b0488e453525a080501081bd40b39d17",
+    "bytes": 961575
+  }
+}

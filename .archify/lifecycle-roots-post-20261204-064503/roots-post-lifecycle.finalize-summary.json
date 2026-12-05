@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "lifecycle",
+  "quality": "showcase",
+  "specification": {
+    "path": "/Users/arihantjain/Desktop/ROOTS/.archify/lifecycle-roots-post-20261204-064503/candidate.json",
+    "sha256": "6b00c22fa48983ee6cf001713727bd83d460a51835a24608a9bc5e72409f9354",
+    "bytes": 2306
+  },
+  "artifact": {
+    "path": "/Users/arihantjain/Desktop/ROOTS/.archify/lifecycle-roots-post-20261204-064503/roots-post-lifecycle.html",
+    "sha256": "159153b7cd33ddfd736552cc7e5bcc3f5020ce39c50091d500b590b66f142e1e",
+    "bytes": 929440
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/arihantjain/Desktop/ROOTS/.archify/lifecycle-roots-post-20261204-064503/roots-post-lifecycle.finalize.json",
+    "summaryReceipt": "/Users/arihantjain/Desktop/ROOTS/.archify/lifecycle-roots-post-20261204-064503/roots-post-lifecycle.finalize-summary.json",
+    "browserCheckReceipt": "/Users/arihantjain/Desktop/ROOTS/.archify/lifecycle-roots-post-20261204-064503/roots-post-lifecycle.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "75a2d68c2e586370e3b6665aecdaa8e4d7016250",
+    "count": 4
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T14:16:39.690Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 2632,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

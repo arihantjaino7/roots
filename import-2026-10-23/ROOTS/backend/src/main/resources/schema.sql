@@ -24,3 +24,19 @@ CREATE TABLE IF NOT EXISTS bookmarks (
  PRIMARY KEY(user_id, post_id),
  FOREIGN KEY (user_id) REFERENCES app_users(id), FOREIGN KEY (post_id) REFERENCES posts(id)
 );
+CREATE TABLE IF NOT EXISTS schemes (
+ id VARCHAR(36) PRIMARY KEY, category VARCHAR(20) NOT NULL,
+ name_en VARCHAR(100) NOT NULL, name_hi VARCHAR(100) NOT NULL,
+ description_en VARCHAR(500) NOT NULL, description_hi VARCHAR(500) NOT NULL,
+ audience_en VARCHAR(250) NOT NULL, audience_hi VARCHAR(250) NOT NULL,
+ official_url VARCHAR(500) NOT NULL, visible BOOLEAN NOT NULL, updated_at BIGINT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS feedback (
+ id VARCHAR(36) PRIMARY KEY, user_id VARCHAR(36) NOT NULL,
+ rating INT NOT NULL, category VARCHAR(10) NOT NULL, message VARCHAR(1000) NOT NULL,
+ created_at BIGINT NOT NULL, FOREIGN KEY (user_id) REFERENCES app_users(id)
+);
+CREATE TABLE IF NOT EXISTS post_videos (
+ post_id VARCHAR(36) PRIMARY KEY, file_name VARCHAR(40) NOT NULL UNIQUE,
+ FOREIGN KEY (post_id) REFERENCES posts(id)
+);

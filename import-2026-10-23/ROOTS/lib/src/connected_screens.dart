@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -13,8 +14,12 @@ import 'copy.dart';
 import 'farmer_home.dart';
 import 'farmer_mascot.dart';
 import 'farmer_navigation.dart';
+import 'feedback_screens.dart';
+import 'post_video.dart';
+import 'scheme_screens.dart';
 import 'screens.dart' show ScreenTop;
 import 'sketch.dart';
+import 'weather_screen.dart';
 
 void feedback(BuildContext context, Object error) {
   ScaffoldMessenger.of(
@@ -294,6 +299,7 @@ class _ConnectedFarmerScreenState extends State<ConnectedFarmerScreen> {
       p.title,
       p.title,
       photo: p.photo,
+      hasVideo: p.video != null,
     );
   }
 
@@ -323,7 +329,9 @@ class _ConnectedFarmerScreenState extends State<ConnectedFarmerScreen> {
 
   void open(FarmPost p) => Navigator.push(
     context,
-    MaterialPageRoute<void>(builder: (_) => _StoryDetail(post: p)),
+    MaterialPageRoute<void>(
+      builder: (_) => _StoryDetail(api: api, post: p),
+    ),
   );
   void notifications() => Navigator.push(
     context,
@@ -405,6 +413,30 @@ class _ConnectedFarmerScreenState extends State<ConnectedFarmerScreen> {
                           ],
                         ),
                       ),
+                      onWeather: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => WeatherScreen(
+                            api: api,
+                            village: widget.controller.village,
+                          ),
+                        ),
+                      ),
+                      onSchemes: () => Navigator.push(
+                        context,
+                        MaterialPageRoute<void>(
+                          builder: (_) => SchemesScreen(api: api),
+                        ),
+                      ),
+                      buildVideo: (id, cover) {
+                        final post = feed.firstWhere((p) => p.localId == id);
+                        return PostVideo(
+                          key: ValueKey(post.video),
+                          api: api,
+                          postId: post.id,
+                          cover: cover,
+                        );
+                      },
                       onNotifications: notifications,
                       unread: mine.where((p) => p.status != 'pending').length,
                       onSave: (id) =>
@@ -570,6 +602,15 @@ class _ConnectedFarmerScreenState extends State<ConnectedFarmerScreen> {
         icon: Icons.fact_check_outlined,
         onPressed: notifications,
       ),
+      const SizedBox(height: 12),
+      RootsButton(
+        label: c('Give feedback', 'फ़ीडबैक दें'),
+        icon: Icons.rate_review_outlined,
+        onPressed: () => Navigator.push(
+          context,
+          MaterialPageRoute<void>(builder: (_) => FeedbackScreen(api: api)),
+        ),
+      ),
       const SizedBox(height: 18),
       RootsButton(
         key: const ValueKey('farmer-signout'),
@@ -590,10 +631,17 @@ class _ConnectedFarmerScreenState extends State<ConnectedFarmerScreen> {
 }
 
 class PostCard extends StatelessWidget {
-  const PostCard({super.key, required this.post, this.onOpen, this.action});
+  const PostCard({
+    super.key,
+    required this.post,
+    this.onOpen,
+    this.action,
+    this.videoApi,
+  });
   final FarmPost post;
   final VoidCallback? onOpen;
   final Widget? action;
+  final RootsApi? videoApi;
   @override
   Widget build(BuildContext context) => RootsCard(
     padding: const EdgeInsets.all(16),
@@ -612,13 +660,21 @@ class PostCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 12),
+        if (post.video != null && videoApi != null)
+          PostVideo(key: ValueKey(post.video), api: videoApi!, postId: post.id),
         InkWell(
           onTap: onOpen,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              _postPhoto(post, height: 160),
-              if (post.photo == null || post.photo!.isEmpty)
+              if (post.photo?.isNotEmpty == true || post.video == null)
+                _postPhoto(post, height: 160),
+              if (post.video != null && videoApi == null)
+                Text(
+                  CopyScope.of(context).copy('Video attached', 'वीडियो लगा है'),
+                ),
+              if (post.video == null &&
+                  (post.photo == null || post.photo!.isEmpty))
                 Padding(
                   padding: const EdgeInsets.only(top: 8),
                   child: Text(
@@ -679,7 +735,8 @@ Widget _postPhoto(FarmPost p, {double height = 220}) => ClipRRect(
 );
 
 class _StoryDetail extends StatefulWidget {
-  const _StoryDetail({required this.post});
+  const _StoryDetail({required this.api, required this.post});
+  final RootsApi api;
   final FarmPost post;
   @override
   State<_StoryDetail> createState() => _StoryDetailState();
@@ -734,8 +791,10 @@ class _StoryDetailState extends State<_StoryDetail> {
       body: ListView(
         padding: const EdgeInsets.all(22),
         children: [
-          _postPhoto(p),
-          if (p.photo == null || p.photo!.isEmpty)
+          if (p.video != null)
+            PostVideo(key: ValueKey(p.video), api: widget.api, postId: p.id),
+          if (p.photo?.isNotEmpty == true || p.video == null) _postPhoto(p),
+          if (p.video == null && (p.photo == null || p.photo!.isEmpty))
             Text(
               c('Illustrative crop photo', 'फसल की उदाहरण फोटो'),
               style: Theme.of(context).textTheme.bodySmall,
@@ -794,7 +853,11 @@ class _ComposeState extends State<_Compose> {
   final title = TextEditingController(), body = TextEditingController();
   final speech = SpeechToText();
   String crop = 'wheat';
-  Uint8List? photo;
+  Uint8List? photo, video;
+  String? videoName;
+  bool pickingVideo = false, removeVideo = false;
+  bool get hasVideo =>
+      video != null || (!removeVideo && widget.existing?.video != null);
   String mime = 'image/jpeg';
   bool busy = false, listening = false;
   String? error;
@@ -859,6 +922,74 @@ class _ComposeState extends State<_Compose> {
     }
   }
 
+  Future<void> pickVideo(Copy c) async {
+    final source = kIsWeb
+        ? ImageSource.gallery
+        : await showModalBottomSheet<ImageSource>(
+            context: context,
+            useSafeArea: true,
+            showDragHandle: true,
+            backgroundColor: paper,
+            builder: (context) => Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                ListTile(
+                  leading: const Icon(Icons.video_library_outlined),
+                  title: Text(c('Choose from gallery', 'गैलरी से चुनें')),
+                  onTap: () => Navigator.pop(context, ImageSource.gallery),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.videocam_outlined),
+                  title: Text(c('Record with camera', 'कैमरे से रिकॉर्ड करें')),
+                  onTap: () => Navigator.pop(context, ImageSource.camera),
+                ),
+              ],
+            ),
+          );
+    if (!mounted || source == null) return;
+    setState(() {
+      pickingVideo = true;
+      error = null;
+    });
+    try {
+      final clip = await ImagePicker().pickVideo(
+        source: source,
+        maxDuration: const Duration(seconds: 60),
+      );
+      if (clip == null) return;
+      if (await clip.length() > 25 * 1024 * 1024) {
+        if (mounted) {
+          setState(
+            () => error = c(
+              'Choose a video of 25 MB or less.',
+              '25 MB या उससे छोटा वीडियो चुनें।',
+            ),
+          );
+        }
+        return;
+      }
+      final bytes = await clip.readAsBytes();
+      if (mounted) {
+        setState(() {
+          video = bytes;
+          videoName = clip.name;
+          removeVideo = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(
+          () => error = c(
+            'Could not open the video. Check camera or gallery permissions.',
+            'वीडियो नहीं खुला। कैमरा या गैलरी की अनुमति जाँचें।',
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => pickingVideo = false);
+    }
+  }
+
   Future<void> dictate() async {
     final c = CopyScope.of(context).copy;
     try {
@@ -918,37 +1049,78 @@ class _ComposeState extends State<_Compose> {
   }
 
   Future<void> submit() async {
-    if (!form.currentState!.validate()) return;
-    await speech.stop();
-    if (!mounted) return;
+    if (busy || pickingVideo || !form.currentState!.validate()) return;
+    final c = CopyScope.of(context).copy;
     setState(() {
       busy = true;
       error = null;
       listening = false;
     });
     try {
-      await widget.api.request(
-        widget.existing == null ? 'POST' : 'PATCH',
-        widget.existing == null ? '/posts' : '/posts/${widget.existing!.id}',
-        {
+      await speech.stop();
+      if (!mounted) return;
+      await widget.api.savePost(
+        id: widget.existing?.id,
+        post: {
           'crop': crop,
           'title': title.text.trim(),
           'body': body.text.trim(),
-          'language': CopyScope.of(context).copy.hindi ? 'hi' : 'en',
+          'language': c.hindi ? 'hi' : 'en',
           'photo': photo == null
               ? null
               : 'data:$mime;base64,${base64Encode(photo!)}',
+          if (removeVideo) 'removeVideo': true,
         },
+        video: video,
+        filename: videoName,
       );
       if (mounted) Navigator.pop(context, true);
     } catch (e) {
       if (mounted) {
         setState(() {
           busy = false;
-          error = e.toString();
+          error = video == null ? e.toString() : _videoError(c, e);
         });
       }
     }
+  }
+
+  String _videoError(Copy c, Object error) {
+    final status = error is ApiException ? error.status : 0;
+    if (status == 413) {
+      return c(
+        'Choose a video of 25 MB or less.',
+        '25 MB या उससे छोटा वीडियो चुनें।',
+      );
+    }
+    if (error is ApiException && error.message.contains('60 seconds')) {
+      return c(
+        'Choose a video of 60 seconds or less.',
+        '60 सेकंड या उससे छोटा वीडियो चुनें।',
+      );
+    }
+    if (status == 400) {
+      return c(
+        'Choose a valid MP4, MOV or WebM clip.',
+        'सही MP4, MOV या WebM वीडियो चुनें।',
+      );
+    }
+    if (status == 409) {
+      return c(
+        'This experience has already been reviewed.',
+        'इस अनुभव की समीक्षा हो चुकी है।',
+      );
+    }
+    if (status == 429) {
+      return c(
+        'Too many video uploads. Try again later.',
+        'बहुत सारे वीडियो भेजे गए। बाद में फिर कोशिश करें।',
+      );
+    }
+    return c(
+      'Could not send the video. Check the connection and try again.',
+      'वीडियो नहीं भेजा गया। इंटरनेट जाँचें और फिर कोशिश करें।',
+    );
   }
 
   @override
@@ -1083,11 +1255,53 @@ class _ComposeState extends State<_Compose> {
                   child: Text(c('Remove photo', 'फोटो हटाएँ')),
                 ),
               ],
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                key: const ValueKey('compose-video'),
+                onPressed: busy || pickingVideo ? null : () => pickVideo(c),
+                icon: const Icon(Icons.videocam_outlined),
+                label: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  child: Text(
+                    hasVideo
+                        ? c('Replace video', 'वीडियो बदलें')
+                        : c('Video', 'वीडियो'),
+                  ),
+                ),
+              ),
+              if (hasVideo)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.movie_outlined),
+                  title: Text(
+                    videoName ?? c('Video attached', 'वीडियो लगा है'),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  trailing: TextButton(
+                    onPressed: busy || pickingVideo
+                        ? null
+                        : () => setState(() {
+                            video = null;
+                            videoName = null;
+                            removeVideo = widget.existing?.video != null;
+                          }),
+                    child: Text(c('Remove video', 'वीडियो हटाएँ')),
+                  ),
+                ),
+              const SizedBox(height: 8),
+              Text(
+                c(
+                  'Optional · MP4, MOV or WebM · up to 25 MB and 60 seconds',
+                  'वैकल्पिक · MP4, MOV या WebM · अधिकतम 25 MB और 60 सेकंड',
+                ),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
               const SizedBox(height: 16),
               Text(
                 c(
-                  'An admin reviews your experience before it is shared with the community. A photo is optional.',
-                  'समुदाय में दिखाने से पहले एडमिन अनुभव की समीक्षा करेंगे। फोटो ज़रूरी नहीं है।',
+                  'An admin reviews your experience before it is shared with the community.',
+                  'समुदाय में दिखाने से पहले एडमिन अनुभव की समीक्षा करेंगे।',
                 ),
                 style: const TextStyle(color: mutedInk),
               ),
@@ -1104,12 +1318,14 @@ class _ComposeState extends State<_Compose> {
                 ),
               FilledButton(
                 key: const ValueKey('compose-submit'),
-                onPressed: busy ? null : submit,
+                onPressed: busy || pickingVideo ? null : submit,
                 child: Padding(
                   padding: const EdgeInsets.all(16),
                   child: Text(
                     busy
-                        ? c('Sending…', 'भेज रहे हैं…')
+                        ? (video == null
+                              ? c('Sending…', 'भेज रहे हैं…')
+                              : c('Uploading video…', 'वीडियो भेज रहे हैं…'))
                         : c('Send for review', 'समीक्षा के लिए भेजें'),
                   ),
                 ),
@@ -1191,7 +1407,8 @@ class _ExperiencesState extends State<_Experiences> {
                     onOpen: () => Navigator.push(
                       context,
                       MaterialPageRoute<void>(
-                        builder: (_) => _StoryDetail(post: post),
+                        builder: (_) =>
+                            _StoryDetail(api: widget.api, post: post),
                       ),
                     ),
                   ),
@@ -1366,6 +1583,7 @@ class ConnectedAdminScreen extends StatefulWidget {
 class _ConnectedAdminScreenState extends State<ConnectedAdminScreen> {
   List<FarmPost> posts = [];
   String status = 'pending';
+  int section = 0;
   String? error;
   bool loading = true;
   final Set<String> busy = {};
@@ -1471,132 +1689,160 @@ class _ConnectedAdminScreenState extends State<ConnectedAdminScreen> {
         child: Column(
           children: [
             const ScreenTop(admin: true),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: load,
-                child: ListView(
-                  padding: const EdgeInsets.all(22),
-                  children: [
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            c('Community care.', 'समुदाय की देखभाल।'),
-                            style: Theme.of(context).textTheme.headlineMedium,
-                          ),
-                        ),
-                        IconButton(
-                          tooltip: c('Refresh', 'फिर लोड करें'),
-                          onPressed: load,
-                          icon: const Icon(Icons.refresh_rounded),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 12),
-                    Text(
-                      c(
-                        '${posts.where((p) => p.status == 'pending').length} experiences waiting for review.',
-                        '${posts.where((p) => p.status == 'pending').length} अनुभव समीक्षा की प्रतीक्षा में हैं।',
-                      ),
-                    ),
-                    const SizedBox(height: 18),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: [
-                        for (final s in ['pending', 'approved', 'changes'])
-                          FilterChip(
-                            selected: s == status,
-                            selectedColor: ink,
-                            checkmarkColor: paper,
-                            labelStyle: TextStyle(
-                              color: s == status ? paper : ink,
-                            ),
-                            label: Text(
-                              s == 'pending'
-                                  ? c('Pending', 'बाकी')
-                                  : s == 'approved'
-                                  ? c('Approved', 'स्वीकृत')
-                                  : c('Changes', 'सुधार'),
-                            ),
-                            onSelected: (_) => setState(() => status = s),
-                          ),
-                      ],
-                    ),
-                    const SizedBox(height: 20),
-                    if (loading)
-                      const Center(child: CircularProgressIndicator()),
-                    if (error != null)
-                      Text(
-                        error!,
-                        style: TextStyle(
-                          color: Theme.of(context).colorScheme.error,
-                        ),
-                      ),
-                    if (!loading && visible.isEmpty)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 32),
-                        child: Text(
-                          c(
-                            'All caught up. Refresh to check for new experiences.',
-                            'सभी अनुभव देख लिए। नए अनुभव के लिए फिर लोड करें।',
-                          ),
-                        ),
-                      ),
-                    for (final post in visible)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 22),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            PostCard(
-                              post: post,
-                              onOpen: () => Navigator.push(
-                                context,
-                                MaterialPageRoute<void>(
-                                  builder: (_) => _StoryDetail(post: post),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            if (status == 'pending') ...[
-                              FilledButton(
-                                key: ValueKey('live-approve-${post.id}'),
-                                onPressed: busy.contains(post.id)
-                                    ? null
-                                    : () => review(post, 'approved'),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(14),
-                                  child: Text(
-                                    busy.contains(post.id)
-                                        ? c('Saving…', 'सहेज रहे हैं…')
-                                        : c(
-                                            'Approve experience',
-                                            'अनुभव स्वीकार करें',
-                                          ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(height: 8),
-                              OutlinedButton(
-                                onPressed: busy.contains(post.id)
-                                    ? null
-                                    : () => review(post, 'changes'),
-                                child: Padding(
-                                  padding: const EdgeInsets.all(12),
-                                  child: Text(
-                                    c('Ask for a change', 'सुधार के लिए कहें'),
-                                  ),
-                                ),
-                              ),
-                            ] else if (post.reason.isNotEmpty)
-                              Text(post.reason),
-                          ],
-                        ),
-                      ),
-                  ],
-                ),
+            DefaultTabController(
+              length: 3,
+              child: TabBar(
+                onTap: (index) => setState(() => section = index),
+                tabs: [
+                  Tab(text: c('Reviews', 'समीक्षा')),
+                  Tab(text: c('Schemes', 'योजनाएँ')),
+                  Tab(text: c('Feedback', 'फ़ीडबैक')),
+                ],
               ),
+            ),
+            Expanded(
+              child: section == 1
+                  ? SchemesList(api: widget.controller.api!, admin: true)
+                  : section == 2
+                  ? AdminFeedbackList(api: widget.controller.api!)
+                  : RefreshIndicator(
+                      onRefresh: load,
+                      child: ListView(
+                        padding: const EdgeInsets.all(22),
+                        children: [
+                          Row(
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  c('Community care.', 'समुदाय की देखभाल।'),
+                                  style: Theme.of(
+                                    context,
+                                  ).textTheme.headlineMedium,
+                                ),
+                              ),
+                              IconButton(
+                                tooltip: c('Refresh', 'फिर लोड करें'),
+                                onPressed: load,
+                                icon: const Icon(Icons.refresh_rounded),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            c(
+                              '${posts.where((p) => p.status == 'pending').length} experiences waiting for review.',
+                              '${posts.where((p) => p.status == 'pending').length} अनुभव समीक्षा की प्रतीक्षा में हैं।',
+                            ),
+                          ),
+                          const SizedBox(height: 18),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 8,
+                            children: [
+                              for (final s in [
+                                'pending',
+                                'approved',
+                                'changes',
+                              ])
+                                FilterChip(
+                                  selected: s == status,
+                                  selectedColor: ink,
+                                  checkmarkColor: paper,
+                                  labelStyle: TextStyle(
+                                    color: s == status ? paper : ink,
+                                  ),
+                                  label: Text(
+                                    s == 'pending'
+                                        ? c('Pending', 'बाकी')
+                                        : s == 'approved'
+                                        ? c('Approved', 'स्वीकृत')
+                                        : c('Changes', 'सुधार'),
+                                  ),
+                                  onSelected: (_) => setState(() => status = s),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 20),
+                          if (loading)
+                            const Center(child: CircularProgressIndicator()),
+                          if (error != null)
+                            Text(
+                              error!,
+                              style: TextStyle(
+                                color: Theme.of(context).colorScheme.error,
+                              ),
+                            ),
+                          if (!loading && visible.isEmpty)
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: 32),
+                              child: Text(
+                                c(
+                                  'All caught up. Refresh to check for new experiences.',
+                                  'सभी अनुभव देख लिए। नए अनुभव के लिए फिर लोड करें।',
+                                ),
+                              ),
+                            ),
+                          for (final post in visible)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 22),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  PostCard(
+                                    post: post,
+                                    videoApi: widget.controller.api!,
+                                    onOpen: () => Navigator.push(
+                                      context,
+                                      MaterialPageRoute<void>(
+                                        builder: (_) => _StoryDetail(
+                                          api: widget.controller.api!,
+                                          post: post,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  if (status == 'pending') ...[
+                                    FilledButton(
+                                      key: ValueKey('live-approve-${post.id}'),
+                                      onPressed: busy.contains(post.id)
+                                          ? null
+                                          : () => review(post, 'approved'),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(14),
+                                        child: Text(
+                                          busy.contains(post.id)
+                                              ? c('Saving…', 'सहेज रहे हैं…')
+                                              : c(
+                                                  'Approve experience',
+                                                  'अनुभव स्वीकार करें',
+                                                ),
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 8),
+                                    OutlinedButton(
+                                      onPressed: busy.contains(post.id)
+                                          ? null
+                                          : () => review(post, 'changes'),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(12),
+                                        child: Text(
+                                          c(
+                                            'Ask for a change',
+                                            'सुधार के लिए कहें',
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ] else if (post.reason.isNotEmpty)
+                                    Text(post.reason),
+                                ],
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
             ),
           ],
         ),

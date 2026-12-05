@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROOTS Launch Costs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a cost sheet for a college meeting, read and decided on
+   IDEA a budget page from a project proposal: the answer first, then the line items
+   PICTURE two stacked cost bars (lean vs comfortable) split by what the money buys
+   COLOUR black and white, one mint field holding the totals; night black with mint ink
+   TYPE Space Grotesk 700 for figures and headings, Inter for text
+   LAYOUT laptop: mint totals field left, bars right; phone: title, totals, bars, then tables */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0c0c);--ink:light-dark(#111111,#eef2ef);--mute:light-dark(#555b57,#a4aca7);--line:light-dark(#dcdfdd,#2a2e2c);--mint:light-dark(#b8f5d0,#123a26);--mintink:light-dark(#0b2a1a,#b8f5d0);--soft:light-dark(#f4f6f5,#151817)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(32px,4.4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mute)}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:stretch;margin-top:24px}
+.totals{background:var(--mint);color:var(--mintink);padding:24px;border-radius:6px;display:grid;gap:18px;align-content:start}
+.tot .big{font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1;white-space:nowrap}
+.tot .lab{font-size:14px;margin-top:4px}
+.bars{display:grid;gap:22px;align-content:start}
+.bar h3{font-size:15px;font-weight:600;margin:0 0 6px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar h3 span{white-space:nowrap;font-family:"Space Grotesk",Inter,sans-serif;font-size:18px}
+.track{display:flex;height:44px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:var(--soft)}
+.seg{height:100%;border-right:2px solid var(--bg)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin-top:4px}
+.key i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.note{font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+nav.scroll{display:flex;gap:18px;padding:12px max(5vw,16px);border-block:1px solid var(--line);font-size:15px;white-space:nowrap}
+nav a{text-decoration:none;flex:none}
+nav a:hover{text-decoration:underline}
+section{border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,40px)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:600;border-bottom:2px solid var(--ink)}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.warn{background:var(--mint);color:var(--mintink);padding:16px 18px;border-radius:6px}
+ul{margin:0 0 12px;padding-left:20px}
+li{margin:4px 0}
+footer{padding:24px max(5vw,16px);font-size:14px;color:var(--mute)}
+footer a{overflow-wrap:anywhere}
+@media(max-width:820px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}.stack td:empty{display:none}.stack td.n{text-align:right}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>ROOTS needs about ₹12,000 to launch, and ₹2,000–3,000 a month to run</h1>
+<p class="lede">Estimated cost to take the ROOTS farmer app from a laptop demo to the Play Store, prepared for the 17 December meeting. The comfortable route with premium voice, paid maps and a larger server comes to about ₹21,000, then ₹6,000–8,000 a month for around 500 farmers.</p>
+<div class="top">
+<div class="totals">
+<div class="tot"><div class="big">₹9,000</div><div class="lab">One-time, needed on every route (Play Console, SMS registration, domain)</div></div>
+<div class="tot"><div class="big">₹12k – 21k</div><div class="lab">Total until launch, assuming two months of building and testing</div></div>
+<div class="tot"><div class="big">₹2k – 8k / mo</div><div class="lab">Running cost after launch for about 500 farmers</div></div>
+</div>
+<div class="bars" id="bars"></div>
+</div>
+<p class="note" style="margin-top:16px">Prices were checked on 5 December 2026 at $1 ≈ ₹88. Card payments to foreign services may add 18% GST and a 2–3.5% bank forex fee, not included here. Confirm each price on the official page before buying.</p>
+</div></header>
+
+<nav class="scroll" aria-label="Sections"><a href="#one-time">One-time</a><a href="#monthly">Monthly</a><a href="#apis">API keys</a><a href="#traps">Free-tier limits</a><a href="#extras">Extra APIs</a><a href="#totals">Totals</a><a href="#decide">To decide</a></nav>
+
+<section class="band" id="one-time"><div class="wrap two">
+<div><h2>One-time costs are ₹9,000, and SMS registration is most of it</h2><p>India requires every sender of OTP messages to register on the DLT portal before the first SMS. Registering in the college's name is simplest.</p></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">Cost</th><th>Why</th></tr></thead><tbody>
+<tr><td data-l="Item">Google Play Console</td><td class="n" data-l="Cost">$25 ≈ ₹2,200</td><td data-l="Why">Needed to publish on the Play Store</td></tr>
+<tr><td data-l="Item">SMS DLT registration</td><td class="n" data-l="Cost">₹5,900</td><td data-l="Why">Mandatory in India for OTP SMS, GST included</td></tr>
+<tr><td data-l="Item">Domain (e.g. roots.in)</td><td class="n" data-l="Cost">₹700–1,000 / yr</td><td data-l="Why">For HTTPS and the server address. Estimate, not checked</td></tr>
+<tr class="sum"><td data-l="Item">Total</td><td class="n" data-l="Cost">≈ ₹9,000</td><td></td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="monthly"><div class="wrap two">
+<div><h2>The server is the main monthly cost</h2><p>One small server in India runs the Java API, the Python Beej service and MySQL together. 2 GB of RAM is tight for all three; 4 GB is comfortable.</p></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th class="n">Per month</th><th>Note</th></tr></thead><tbody>
+<tr><td data-l="Item">Server, AWS Lightsail 2 GB</td><td class="n" data-l="Per month">$12 ≈ ₹1,050</td><td data-l="Note">Mumbai region gets half the data transfer, same price</td></tr>
+<tr><td data-l="Item">Server, 4 GB (comfortable)</td><td class="n" data-l="Per month">≈ ₹2,100</td><td data-l="Note">Standard plan price, not confirmed for Mumbai</td></tr>
+<tr><td data-l="Item">Backups (snapshots)</td><td class="n" data-l="Per month">₹100–200</td><td data-l="Note">Estimate</td></tr>
+<tr><td data-l="Item">Photo and video storage, Cloudflare R2</td><td class="n" data-l="Per month">₹0 at first</td><td data-l="Note">10 GB free (about 400 videos of 25 MB), then $0.015/GB, no download fees</td></tr>
+<tr><td data-l="Item">OTP SMS, MSG91</td><td class="n" data-l="Per month">₹0.21–0.30 each</td><td data-l="Note">GST included. 1,000 logins ≈ ₹250</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="apis"><div class="wrap two">
+<div><h2>API keys cost little if audio is made once and reused</h2><p>All keys stay on the server, never inside the app. The Android app and the website use the same server, so each feature works on both.</p></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Service</th><th>Used for</th><th class="n">Price</th><th class="n">Realistic month</th></tr></thead><tbody>
+<tr><td data-l="Service">OpenAI GPT-5 mini</td><td data-l="Used for">Beej chatbot answers</td><td class="n" data-l="Price">$0.25 in / $2.00 out per 1M tokens</td><td class="n" data-l="Month">₹100–300 for 1,000 questions</td></tr>
+<tr><td data-l="Service">ElevenLabs Starter</td><td data-l="Used for">Natural voice for “Listen”</td><td class="n" data-l="Price">$6 ≈ ₹530 / mo, commercial use</td><td class="n" data-l="Month">plus ≈ ₹5.6 per story</td></tr>
+<tr><td data-l="Service">ElevenLabs API rate</td><td data-l="Used for">Hindi + English voice</td><td class="n" data-l="Price">$0.08 per 1,000 chars (Multilingual v2), $0.04 (Flash)</td><td class="n" data-l="Month">100 stories ≈ ₹560</td></tr>
+<tr><td data-l="Service">Sarvam AI Bulbul V4 Flash</td><td data-l="Used for">Cheaper Indian-language voice</td><td class="n" data-l="Price">₹20 per 10,000 chars</td><td class="n" data-l="Month">100 stories ≈ ₹160</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="traps"><div class="wrap two">
+<div><h2>Two “free” services need checking before launch</h2></div>
+<div class="warn"><ul>
+<li><strong>Weather (Open-Meteo):</strong> the free plan is for non-commercial use only. A free college app without ads may count as non-commercial; confirm in writing with info@open-meteo.com.</li>
+<li><strong>Map tiles (OpenStreetMap):</strong> the app currently loads tiles straight from tile.openstreetmap.org, which the OSM policy forbids for heavy-use apps without permission. A provider such as MapTiler costs about $25–30 a month (₹2,200–2,600) on its commercial plan. The map can wait until after launch.</li>
+</ul></div>
+</div></section>
+
+<section class="band" id="extras"><div class="wrap two">
+<div><h2>Useful extra APIs, most of them free</h2><p>Moderation is not optional: Google asks apps with user posts to let people report content and to remove harmful posts.</p></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Feature</th><th>Service</th><th class="n">Cost</th></tr></thead><tbody>
+<tr><td data-l="Feature">Mandi (market) prices</td><td data-l="Service">data.gov.in, Agmarknet</td><td class="n" data-l="Cost">Free key (to confirm)</td></tr>
+<tr><td data-l="Feature">Push notifications</td><td data-l="Service">Firebase Cloud Messaging</td><td class="n" data-l="Cost">Free</td></tr>
+<tr><td data-l="Feature">Crash reports</td><td data-l="Service">Firebase Crashlytics</td><td class="n" data-l="Cost">Free</td></tr>
+<tr><td data-l="Feature">Flag harmful posts</td><td data-l="Service">OpenAI Moderation, same key</td><td class="n" data-l="Cost">Free (to confirm)</td></tr>
+<tr><td data-l="Feature">Hindi ↔ English post translation</td><td data-l="Service">OpenAI, same key</td><td class="n" data-l="Cost">≈ ₹0.10 per post</td></tr>
+<tr><td data-l="Feature">Crop disease from a photo</td><td data-l="Service">OpenAI vision</td><td class="n" data-l="Cost">Costlier than text, price it first</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band" id="totals"><div class="wrap two">
+<div><h2>Launch totals, by route</h2><p>Two months of building and testing, then the running cost for about 500 farmers.</p></div>
+<div class="scroll"><table class="stack" id="tot"><thead><tr><th>Line</th><th class="n">Lean</th><th class="n">Comfortable</th></tr></thead><tbody></tbody></table>
+<p class="note" style="margin-top:12px">Lean: 2 GB server, Sarvam voice, free map and weather. Comfortable: 4 GB server, ElevenLabs voice, paid map and weather.</p></div>
+</div></section>
+
+<section class="band" id="decide"><div class="wrap two">
+<div><h2>To decide on 17 December</h2></div>
+<div><ul>
+<li>Which route: lean (≈ ₹12,000) or comfortable (≈ ₹21,000) until launch.</li>
+<li>Who pays: put the server, domain and API bills on the college's account, with admin access kept by the developer.</li>
+<li>Which Play Store account: an organisation account in the college's name usually avoids the closed test of 12 testers for 14 days, and needs a free D-U-N-S number.</li>
+<li>Voice provider: compare ElevenLabs and Sarvam on the same Hindi story before paying.</li>
+<li>Who reviews security and login before real farmers sign up.</li>
+</ul></div>
+</div></section>
+
+<footer><div class="wrap">
+<p>All figures are estimates; actual cost depends on how many farmers use the app and how often. Sources (checked 5 Dec 2026):
+<a href="https://benchlm.ai/openai/api-pricing">OpenAI pricing</a> ·
+<a href="https://www.cartesia.ai/learn/elevenlabs-pricing">ElevenLabs plans</a> ·
+<a href="https://benchlm.ai/elevenlabs/pricing">ElevenLabs API rates</a> ·
+<a href="https://www.sarvam.ai/apis/text-to-speech">Sarvam TTS</a> ·
+<a href="https://aws.amazon.com/lightsail/pricing">AWS Lightsail</a> ·
+<a href="https://signops.dev/blog/sms-otp-cost-india/">SMS OTP and DLT</a> ·
+<a href="https://developers.cloudflare.com/r2/pricing">Cloudflare R2</a> ·
+<a href="https://open-meteo.com/en/terms">Open-Meteo terms</a> ·
+<a href="https://operations.osmfoundation.org/policies/tiles/">OSM tile policy</a> ·
+<a href="https://www.maptiler.com/cloud/pricing/">MapTiler</a></p>
+</div></footer>
+
+<script>
+{
+const cats=[
+ {k:'One-time (Play, DLT, domain)',c:'#111111',d:'#eef2ef'},
+ {k:'Server + backups',c:'#3d4a43',d:'#8fa398'},
+ {k:'AI + voice',c:'#2fbf74',d:'#2fbf74'},
+ {k:'SMS',c:'#8fdcb1',d:'#5d8f75'},
+ {k:'Map + weather',c:'#c9d1cc',d:'#3a423e'}];
+const routes=[
+ {n:'Lean route',v:[9000,2400,400,100,0]},
+ {n:'Comfortable route',v:[9000,4600,2100,300,5000]}];
+const lines=[
+ ['One-time (Play, DLT, domain)',9000,9000],
+ ['Server + backups, 2 months',2400,4600],
+ ['OpenAI during testing',200,500],
+ ['Voice during testing',200,1600],
+ ['SMS during testing',100,300],
+ ['Paid map + weather',0,5000]];
+const fmt=n=>'₹'+n.toLocaleString('en-IN');
+const dark=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches};
+const max=Math.max(...routes.map(r=>r.v.reduce((a,b)=>a+b,0)));
+const draw=()=>{
+ const dk=dark();
+ const el=document.getElementById('bars');
+ el.innerHTML=routes.map(r=>{
+  const t=r.v.reduce((a,b)=>a+b,0);
+  const segs=r.v.map((v,i)=>v?`<div class="seg" title="${cats[i].k}: ${fmt(v)}" style="width:${v/max*100}%;background:${dk?cats[i].d:cats[i].c}"></div>`:'').join('');
+  return `<div class="bar"><h3>${r.n} until launch <span>${fmt(Math.round(t/100)*100)}</span></h3><div class="track">${segs}</div></div>`;
+ }).join('')+`<div class="key">${cats.map(c=>`<span><i style="background:${dk?c.d:c.c}"></i>${c.k}</span>`).join('')}</div>`;
+};
+draw();
+const mq=matchMedia('(prefers-color-scheme: dark)');
+mq.addEventListener?.('change',draw);
+const mo=new MutationObserver(draw);
+mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+const tb=document.querySelector('#tot tbody');
+const a=lines.reduce((s,l)=>s+l[1],0),b=lines.reduce((s,l)=>s+l[2],0);
+tb.innerHTML=lines.map(l=>`<tr><td data-l="Line">${l[0]}</td><td class="n" data-l="Lean">${fmt(l[1])}</td><td class="n" data-l="Comfortable">${fmt(l[2])}</td></tr>`).join('')+
+ `<tr class="sum"><td data-l="Line">Total until launch</td><td class="n" data-l="Lean">≈ ${fmt(Math.round(a/1000)*1000)}</td><td class="n" data-l="Comfortable">≈ ${fmt(Math.round(b/1000)*1000)}</td></tr>`+
+ `<tr><td data-l="Line">Then per month (≈ 500 farmers)</td><td class="n" data-l="Lean">₹2,000–3,000</td><td class="n" data-l="Comfortable">₹6,000–8,000</td></tr>`;
+}
+</script>
+</body>
+</html>

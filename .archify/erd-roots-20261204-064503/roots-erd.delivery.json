@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "cebafd38-acf0-4ea5-9d16-c207ed9a7d11",
+  "status": "current",
+  "command": "deliver",
+  "type": "erd",
+  "input": "/Users/arihantjain/Desktop/ROOTS/.archify/erd-roots-20261204-064503/candidate.json",
+  "output": "/Users/arihantjain/Desktop/ROOTS/.archify/erd-roots-20261204-064503/roots-erd.html",
+  "specification": {
+    "sha256": "a158298b797144c804798c58e84bc88a7c66ab76440cd25586bae179db4a9c61",
+    "bytes": 4720
+  },
+  "artifact": {
+    "sha256": "284a841d63dc63efacd6aa6207953c4b7b878821259f1eb2b26ad818c7bbc0ab",
+    "bytes": 957300
+  }
+}

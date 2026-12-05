@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "ROOTS \u00b7 Sign-in, post, review, feed",
+    "locale": "en",
+    "output": ".archify/sequence-roots-flow-20261204-064503/roots-flow-sequence.html",
+    "quality_profile": "showcase",
+    "repository": {
+      "url": "https://github.com/arihantjaino7/roots.git",
+      "provider": "github",
+      "revision": "75a2d68c2e586370e3b6665aecdaa8e4d7016250"
+    }
+  },
+  "participants": [
+    {
+      "id": "farmer",
+      "type": "external",
+      "label": "Farmer",
+      "sublabel": "phone or browser",
+      "icon": "person"
+    },
+    {
+      "id": "app",
+      "type": "frontend",
+      "label": "Flutter app",
+      "sublabel": "Dart",
+      "sources": [
+        {
+          "path": "import-2026-10-23/ROOTS/lib/src/api.dart",
+          "line": 46,
+          "end_line": 58
+        }
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "ROOTS API",
+      "sublabel": "Spring Boot",
+      "sources": [
+        {
+          "path": "import-2026-10-23/ROOTS/backend/src/main/java/in/roots/api/RootsApi.java",
+          "line": 69,
+          "end_line": 92
+        },
+        {
+          "path": "import-2026-10-23/ROOTS/backend/src/main/java/in/roots/api/RootsApi.java",
+          "line": 94,
+          "end_line": 118
+        }
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "Database",
+      "sublabel": "H2 / MySQL",
+      "sources": [
+        {
+          "path": "import-2026-10-23/ROOTS/backend/src/main/resources/schema.sql",
+          "line": 1,
+          "end_line": 26
+        }
+      ]
+    },
+    {
+      "id": "admin",
+      "type": "external",
+      "label": "Admin",
+      "sublabel": "reviewer",
+      "icon": "person"
+    }
+  ],
+  "messages": [
+    {
+      "id": "enter-phone",
+      "from": "farmer",
+      "to": "app",
+      "y": 170,
+      "label": "enter phone number"
+    },
+    {
+      "id": "auth-start",
+      "from": "app",
+      "to": "api",
+      "y": 205,
+      "label": "POST /auth/start",
+      "variant": "emphasis",
+      "note": "Rate limits checked first"
+    },
+    {
+      "id": "store-challenge",
+      "from": "api",
+      "to": "db",
+      "y": 255,
+      "label": "save hashed code (5 min)"
+    },
+    {
+      "id": "challenge-id",
+      "from": "api",
+      "to": "app",
+      "y": 290,
+      "label": "challengeId (+ code in demo)",
+      "variant": "return",
+      "note": "Production sends the code by SMS instead"
+    },
+    {
+      "id": "auth-verify",
+      "from": "app",
+      "to": "api",
+      "y": 352,
+      "label": "POST /auth/verify + code",
+      "variant": "emphasis"
+    },
+    {
+      "id": "create-session",
+      "from": "api",
+      "to": "db",
+      "y": 387,
+      "label": "check hash, store session hash",
+      "variant": "security"
+    },
+    {
+      "id": "token",
+      "from": "api",
+      "to": "app",
+      "y": 422,
+      "label": "token + user",
+      "variant": "return"
+    },
+    {
+      "id": "write-post",
+      "from": "farmer",
+      "to": "app",
+      "y": 462,
+      "label": "write experience (+ photo)"
+    },
+    {
+      "id": "post-create",
+      "from": "app",
+      "to": "api",
+      "y": 497,
+      "label": "POST /posts + Bearer token",
+      "variant": "emphasis"
+    },
+    {
+      "id": "insert-pending",
+      "from": "api",
+      "to": "db",
+      "y": 532,
+      "label": "INSERT status = pending"
+    },
+    {
+      "id": "pending-ok",
+      "from": "api",
+      "to": "app",
+      "y": 567,
+      "label": "post (Waiting for review)",
+      "variant": "return"
+    },
+    {
+      "id": "admin-queue",
+      "from": "admin",
+      "to": "api",
+      "y": 612,
+      "label": "GET /admin/posts",
+      "variant": "security",
+      "note": "Server checks role = admin, else 403"
+    },
+    {
+      "id": "admin-review",
+      "from": "admin",
+      "to": "api",
+      "y": 672,
+      "label": "PATCH approve / ask change",
+      "variant": "security"
+    },
+    {
+      "id": "update-status",
+      "from": "api",
+      "to": "db",
+      "y": 707,
+      "label": "UPDATE status WHERE pending"
+    },
+    {
+      "id": "farmer-feed",
+      "from": "app",
+      "to": "api",
+      "y": 752,
+      "label": "GET /posts",
+      "variant": "emphasis"
+    },
+    {
+      "id": "approved-only",
+      "from": "api",
+      "to": "db",
+      "y": 787,
+      "label": "SELECT status = approved"
+    },
+    {
+      "id": "feed-back",
+      "from": "api",
+      "to": "app",
+      "y": 822,
+      "label": "approved stories",
+      "variant": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Sign-in",
+      "items": [
+        "Code expires in 5 minutes, 5 tries, 30 s between requests",
+        "Server never reveals whether a number is registered"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Review gate",
+      "items": [
+        "Every new post is pending; only an admin can change that",
+        "The feed shows approved posts only"
+      ]
+    }
+  ]
+}

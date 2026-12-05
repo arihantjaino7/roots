@@ -21,6 +21,7 @@ services:
       mysql: {condition: service_healthy}
       ai: {condition: service_started}
     ports: ["127.0.0.1:8080:8080"]
+    volumes: [roots-uploads:/app/data/uploads]
     environment:
       ROOTS_BIND_ADDRESS: 0.0.0.0
       # demo = fixed codes and seeded accounts; only acceptable because the port is published on 127.0.0.1.
@@ -37,3 +38,4 @@ services:
       AI_URL: http://ai:8001
 volumes:
   roots-mysql:
+  roots-uploads:

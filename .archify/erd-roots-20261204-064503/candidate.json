@@ -1,0 +1,64 @@
+{
+  "schema_version": 1, "diagram_type": "erd",
+  "meta": { "title": "ROOTS · Database tables", "locale": "en", "output": ".archify/erd-roots-20261204-064503/roots-erd.html", "quality_profile": "standard", "repository": { "url": "https://github.com/arihantjaino7/roots.git", "provider": "github", "revision": "75a2d68c2e586370e3b6665aecdaa8e4d7016250" } },
+  "layout": { "mode": "grid", "gapY": 60, "gapX": 90 },
+  "entities": [
+    { "id": "sessions", "label": "sessions", "tag": "accounts", "row": 0, "col": 0,
+      "sources": [ { "path": "import-2026-10-23/ROOTS/backend/src/main/resources/schema.sql", "line": 11, "end_line": 14 } ],
+      "attributes": [
+        { "name": "token_hash", "type": "VARCHAR(64)", "key": "pk" },
+        { "name": "user_id", "type": "VARCHAR(36)", "key": "fk", "references": "app_users.id" },
+        { "name": "expires", "type": "BIGINT" } ] },
+    { "id": "app_users", "label": "app_users", "tag": "accounts", "row": 0, "col": 1,
+      "sources": [ { "path": "import-2026-10-23/ROOTS/backend/src/main/resources/schema.sql", "line": 1, "end_line": 5 } ],
+      "attributes": [
+        { "name": "id", "type": "VARCHAR(36)", "key": "pk" },
+        { "name": "phone", "type": "VARCHAR(10)", "key": "uk" },
+        { "name": "name", "type": "VARCHAR(60)" },
+        { "name": "village", "type": "VARCHAR(80)" },
+        { "name": "language", "type": "VARCHAR(2)" },
+        { "name": "role", "type": "VARCHAR(10)" } ] },
+    { "id": "challenges", "label": "challenges", "tag": "sign-in codes", "row": 0, "col": 2,
+      "sources": [ { "path": "import-2026-10-23/ROOTS/backend/src/main/resources/schema.sql", "line": 6, "end_line": 10 } ],
+      "attributes": [
+        { "name": "id", "type": "VARCHAR(36)", "key": "pk" },
+        { "name": "phone", "type": "VARCHAR(10)" },
+        { "name": "code_hash", "type": "VARCHAR(64)" },
+        { "name": "name", "type": "VARCHAR(60)" },
+        { "name": "village", "type": "VARCHAR(80)" },
+        { "name": "language", "type": "VARCHAR(2)" },
+        { "name": "expires", "type": "BIGINT" },
+        { "name": "attempts", "type": "INT" },
+        { "name": "consumed", "type": "BOOLEAN" } ] },
+    { "id": "bookmarks", "label": "bookmarks", "tag": "content", "row": 1, "col": 0,
+      "sources": [ { "path": "import-2026-10-23/ROOTS/backend/src/main/resources/schema.sql", "line": 22, "end_line": 26 } ],
+      "attributes": [
+        { "name": "user_id", "type": "VARCHAR(36)", "key": ["pk", "fk"], "references": "app_users.id" },
+        { "name": "post_id", "type": "VARCHAR(36)", "key": ["pk", "fk"], "references": "posts.id" } ] },
+    { "id": "posts", "label": "posts", "tag": "content", "row": 1, "col": 1,
+      "sources": [ { "path": "import-2026-10-23/ROOTS/backend/src/main/resources/schema.sql", "line": 15, "end_line": 21 } ],
+      "attributes": [
+        { "name": "id", "type": "VARCHAR(36)", "key": "pk" },
+        { "name": "user_id", "type": "VARCHAR(36)", "key": "fk", "references": "app_users.id" },
+        { "name": "crop", "type": "VARCHAR(20)" },
+        { "name": "title", "type": "VARCHAR(120)" },
+        { "name": "body", "type": "TEXT" },
+        { "name": "language", "type": "VARCHAR(2)" },
+        { "name": "photo", "type": "LONGTEXT" },
+        { "name": "status", "type": "VARCHAR(12)" },
+        { "name": "reason", "type": "VARCHAR(240)" },
+        { "name": "created_at", "type": "BIGINT" },
+        { "name": "sample", "type": "BOOLEAN" } ] }
+  ],
+  "relationships": [
+    { "id": "sessions-user", "from": "sessions", "to": "app_users", "label": "belongs to", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "posts-user", "from": "posts", "to": "app_users", "label": "written by", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "bookmarks-user", "from": "bookmarks", "to": "app_users", "label": "saved by", "fromCardinality": "many", "toCardinality": "one" },
+    { "id": "bookmarks-post", "from": "bookmarks", "to": "posts", "label": "saves", "fromCardinality": "many", "toCardinality": "one" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Keys", "items": ["Every id is a 36-character UUID string", "phone is unique, so one account per number", "bookmarks has a composite key: one save per user and post"] },
+    { "dot": "rose", "title": "Hashed secrets", "items": ["sessions stores only a SHA-256 hash of the token", "challenges stores only a hash of the code", "challenges has no foreign key: it links to a user by phone number"] },
+    { "dot": "emerald", "title": "Post status", "items": ["posts.status is pending, approved or changes", "reason holds the admin's note when changes are asked", "photo is a base64 JPEG or PNG, stored in LONGTEXT"] }
+  ]
+}

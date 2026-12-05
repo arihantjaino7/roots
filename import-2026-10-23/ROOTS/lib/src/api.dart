@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class ApiException implements Exception {
@@ -48,14 +49,69 @@ class RootsApi {
     String path, [
     Map<String, dynamic>? body,
   ]) async {
+    final request = http.Request(method, Uri.parse('$baseUrl$path'));
+    request.headers['Content-Type'] = 'application/json';
+    if (body != null) request.body = jsonEncode(body);
+    return _json(request);
+  }
+
+  Map<String, String> get authorization =>
+      token == null ? {} : {'Authorization': 'Bearer $token'};
+
+  Uri videoUri(String postId) => Uri.parse('$baseUrl/posts/$postId/video');
+
+  Future<Uint8List> videoBytes(String postId) async {
+    final response = await _send(
+      http.Request('GET', videoUri(postId)),
+      timeout: const Duration(seconds: 90),
+    );
+    if (response.statusCode != 200) {
+      throw ApiException('Video could not be loaded.', response.statusCode);
+    }
+    return response.bodyBytes;
+  }
+
+  Future<void> savePost({
+    String? id,
+    required Map<String, dynamic> post,
+    Uint8List? video,
+    String? filename,
+  }) async {
+    final path = id == null ? '/posts' : '/posts/$id';
+    if (video == null) {
+      await request(id == null ? 'POST' : 'PATCH', path, post);
+      return;
+    }
+    final upload =
+        http.MultipartRequest('POST', Uri.parse('$baseUrl$path/with-video'))
+          ..files.addAll([
+            http.MultipartFile.fromString(
+              'post',
+              jsonEncode(post),
+              contentType: MediaType('application', 'json'),
+            ),
+            http.MultipartFile.fromBytes('video', video, filename: filename),
+          ]);
+    await _json(upload, timeout: const Duration(minutes: 3));
+  }
+
+  Future<http.Response> _send(
+    http.BaseRequest request, {
+    Duration timeout = const Duration(seconds: 18),
+  }) {
+    request.headers.addAll(authorization);
+    return _client
+        .send(request)
+        .then(http.Response.fromStream)
+        .timeout(timeout);
+  }
+
+  Future<dynamic> _json(
+    http.BaseRequest request, {
+    Duration timeout = const Duration(seconds: 18),
+  }) async {
     try {
-      final request = http.Request(method, Uri.parse('$baseUrl$path'));
-      request.headers['Content-Type'] = 'application/json';
-      if (token != null) request.headers['Authorization'] = 'Bearer $token';
-      if (body != null) request.body = jsonEncode(body);
-      final response = await http.Response.fromStream(
-        await _client.send(request).timeout(const Duration(seconds: 18)),
-      ).timeout(const Duration(seconds: 18));
+      final response = await _send(request, timeout: timeout);
       dynamic decoded;
       try {
         decoded = jsonDecode(utf8.decode(response.bodyBytes));
@@ -104,10 +160,11 @@ class FarmPost {
     required this.reason,
     required this.language,
     this.photo,
+    this.video,
     this.sample = false,
   });
   final String id, crop, title, body, name, village, status, reason, language;
-  final String? photo;
+  final String? photo, video;
   final bool sample;
   int get localId =>
       id.codeUnits.fold(0, (value, unit) => (value * 31 + unit) & 0x3fffffff);
@@ -122,6 +179,7 @@ class FarmPost {
     reason: p['reason'] ?? '',
     language: p['language'],
     photo: p['photo'],
+    video: p['video'],
     sample: p['sample'] == true,
   );
 }

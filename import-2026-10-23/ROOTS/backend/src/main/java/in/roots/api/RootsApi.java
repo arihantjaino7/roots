@@ -6,6 +6,7 @@ import java.time.Duration;
 import java.util.*;
 import java.net.URI;
 import java.net.http.*;
+import java.util.function.Function;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.*;
@@ -15,7 +16,17 @@ import org.springframework.core.annotation.Order;
 import org.springframework.core.env.Environment;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.CannotCreateTransactionException;
+import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
+import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.core.io.Resource;
+import org.springframework.http.CacheControl;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -33,12 +44,16 @@ public class RootsApi {
  private final SmsSender sms;
  private final RateLimiter limits;
  private final String smsTemplate;
+ private final VideoStorage videos;
+ private final TransactionTemplate transactions;
  private final int startPerIp, startPerPhone, verifyPerIp;
  static final Set<String> CROPS = Set.of("wheat", "rice", "apple", "coffee");
  public RootsApi(JdbcTemplate db, Environment env, ObjectMapper json, @Value("${roots.ai-url}") String aiUrl, SmsSender sms, RateLimiter limits,
    @Value("${roots.sms.template}") String smsTemplate, @Value("${roots.limits.start-per-ip-hour}") int startPerIp,
-   @Value("${roots.limits.start-per-phone-hour}") int startPerPhone, @Value("${roots.limits.verify-per-ip-10min}") int verifyPerIp) {
+   @Value("${roots.limits.start-per-phone-hour}") int startPerPhone, @Value("${roots.limits.verify-per-ip-10min}") int verifyPerIp,
+   VideoStorage videos, PlatformTransactionManager transactionManager) {
   this.db = db; this.demo = env.matchesProfiles("demo"); this.json = json; this.aiUrl = aiUrl; this.sms = sms; this.limits = limits;
+  this.videos = videos; this.transactions = new TransactionTemplate(transactionManager);
   this.smsTemplate = smsTemplate; this.startPerIp = startPerIp; this.startPerPhone = startPerPhone; this.verifyPerIp = verifyPerIp;
  }
  static ResponseStatusException fail(org.springframework.http.HttpStatus status, String message) { return new ResponseStatusException(status, message); }
@@ -126,7 +141,7 @@ public class RootsApi {
  @PostMapping("/auth/logout") Map<String,Boolean> logout(@RequestHeader(value="Authorization", required=false) String auth) {
   user(auth); db.update("DELETE FROM sessions WHERE token_hash=?", hash(auth.substring(7))); return Map.of("ok", true);
  }
- static final String POST_SELECT = "SELECT p.id,p.user_id,p.crop,p.title,p.body,p.language,p.photo,p.status,p.reason,p.created_at,p.sample,u.name,u.village FROM posts p JOIN app_users u ON u.id=p.user_id ";
+ static final String POST_SELECT = "SELECT p.id,p.user_id,p.crop,p.title,p.body,p.language,p.photo,p.status,p.reason,p.created_at,p.sample,u.name,u.village,v.file_name AS video FROM posts p JOIN app_users u ON u.id=p.user_id LEFT JOIN post_videos v ON v.post_id=p.id ";
  List<Map<String,Object>> posts(String where, Object... args) {
   var rows = db.queryForList(POST_SELECT+where+" ORDER BY p.created_at DESC", args);
   return rows.stream().map(row -> {
@@ -140,28 +155,106 @@ public class RootsApi {
  }
  @GetMapping("/posts") List<Map<String,Object>> feed(@RequestHeader(value="Authorization", required=false) String auth) { user(auth); return posts("WHERE p.status='approved'"); }
  @GetMapping("/posts/mine") List<Map<String,Object>> mine(@RequestHeader(value="Authorization", required=false) String auth) { return posts("WHERE p.user_id=?", user(auth).get("id")); }
- public record NewPost(@NotBlank @Size(max=20) String crop, @NotBlank @Size(max=120) String title, @NotBlank @Size(min=10,max=4000) String body, @NotNull @Pattern(regexp="en|hi") String language, @Size(max=4200000) String photo) {}
- @PostMapping("/posts") Map<String,Object> create(@RequestHeader(value="Authorization", required=false) String auth, @Valid @RequestBody NewPost p) {
-  var u = user(auth);
-  if (!CROPS.contains(p.crop())) throw fail(BAD_REQUEST, "Choose a supported crop.");
-  if (p.body().trim().length()<10) throw fail(BAD_REQUEST, "Describe your experience in at least 10 characters.");
-  validatePhoto(p.photo());
+ public record NewPost(@NotBlank @Size(max=20) String crop, @NotBlank @Size(max=120) String title, @NotBlank @Size(min=10,max=4000) String body, @NotNull @Pattern(regexp="en|hi") String language, @Size(max=4200000) String photo, boolean removeVideo) {}
+ @PostMapping("/posts")
+ @Transactional
+ Map<String,Object> create(@RequestHeader(value="Authorization", required=false) String auth, @Valid @RequestBody NewPost p) {
+  var owner = user(auth).get("id");
+  validatePost(p);
+  return createPost(owner, p, null);
+ }
+ @PostMapping(value="/posts/with-video", consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
+ Map<String,Object> createWithVideo(@RequestHeader(value="Authorization", required=false) String auth,
+    @Valid @RequestPart("post") NewPost p, @RequestPart("video") MultipartFile video) {
+  var owner = user(auth).get("id");
+  validatePost(p);
+  return saveWithVideo(owner, video, fileName -> createPost(owner, p, fileName));
+ }
+ private Map<String,Object> createPost(Object owner, NewPost p, String fileName) {
   String postId = id();
-  db.update("INSERT INTO posts VALUES(?,?,?,?,?,?,?,?,?,?,?)", postId, u.get("id"), p.crop(), p.title().trim(), p.body().trim(), p.language(), p.photo(), "pending", "", System.currentTimeMillis(), false);
+  db.update("INSERT INTO posts VALUES(?,?,?,?,?,?,?,?,?,?,?)", postId, owner, p.crop(), p.title().trim(),
+      p.body().trim(), p.language(), p.photo(), "pending", "", System.currentTimeMillis(), false);
+  if (fileName != null) db.update("INSERT INTO post_videos VALUES(?,?)", postId, fileName);
   return posts("WHERE p.id=?", postId).getFirst();
  }
- @PatchMapping("/posts/{id}") Map<String,Object> edit(@RequestHeader(value="Authorization", required=false) String auth, @PathVariable String id, @Valid @RequestBody NewPost p) {
-  var u = user(auth);
-  var rows = posts("WHERE p.id=?", id);
+ @PatchMapping("/posts/{id}")
+ @Transactional
+ Map<String,Object> edit(@RequestHeader(value="Authorization", required=false) String auth,
+    @PathVariable String id, @Valid @RequestBody NewPost p) {
+  var owner = user(auth).get("id");
+  validatePost(p);
+  return editPost(owner, id, p, null);
+ }
+ @PostMapping(value="/posts/{id}/with-video", consumes=MediaType.MULTIPART_FORM_DATA_VALUE)
+ Map<String,Object> editWithVideo(@RequestHeader(value="Authorization", required=false) String auth,
+    @PathVariable String id, @Valid @RequestPart("post") NewPost p, @RequestPart("video") MultipartFile video) {
+  var owner = user(auth).get("id");
+  validatePost(p);
+  checkEditable(owner, id, false);
+  return saveWithVideo(owner, video, fileName -> editPost(owner, id, p, fileName));
+ }
+ private Map<String,Object> saveWithVideo(Object owner, MultipartFile video,
+     Function<String,Map<String,Object>> save) {
+  if (!limits.allow("video:" + owner, 15, RateLimiter.MAX_WINDOW)) {
+   throw fail(TOO_MANY_REQUESTS, "Too many video uploads. Try again in an hour.");
+  }
+  String fileName = videos.store(video);
+  try {
+   return transactions.execute(tx -> {
+    discardOnRollback(fileName);
+    return save.apply(fileName);
+   });
+  } catch (CannotCreateTransactionException ex) {
+   videos.discard(fileName);
+   throw ex;
+  }
+ }
+ private void checkEditable(Object owner, String id, boolean lock) {
+  var rows = db.queryForList("SELECT user_id,status FROM posts WHERE id=?" + (lock ? " FOR UPDATE" : ""), id);
   if (rows.isEmpty()) throw fail(NOT_FOUND, "Experience not found.");
   var existing = rows.getFirst();
-  if (!u.get("id").equals(existing.get("user_id"))) throw fail(FORBIDDEN, "You can only edit your own experience.");
+  if (!owner.equals(existing.get("user_id"))) throw fail(FORBIDDEN, "You can only edit your own experience.");
   if ("approved".equals(existing.get("status"))) throw fail(CONFLICT, "Approved experiences cannot be edited. Share a new experience instead.");
+ }
+ private Map<String,Object> editPost(Object owner, String id, NewPost p, String fileName) {
+  checkEditable(owner, id, true);
+  db.update("UPDATE posts SET crop=?,title=?,body=?,language=?,photo=?,status='pending',reason='' WHERE id=?",
+      p.crop(), p.title().trim(), p.body().trim(), p.language(), p.photo(), id);
+  if (fileName != null || p.removeVideo()) {
+   var oldFiles = db.queryForList("SELECT file_name FROM post_videos WHERE post_id=?", String.class, id);
+   db.update("DELETE FROM post_videos WHERE post_id=?", id);
+   if (fileName != null) db.update("INSERT INTO post_videos VALUES(?,?)", id, fileName);
+   TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+    @Override public void afterCommit() { oldFiles.forEach(videos::discard); }
+   });
+  }
+  return posts("WHERE p.id=?", id).getFirst();
+ }
+ private void discardOnRollback(String fileName) {
+  TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+   @Override public void afterCompletion(int status) {
+    if (status == STATUS_ROLLED_BACK) videos.discard(fileName);
+   }
+  });
+ }
+ private void validatePost(NewPost p) {
   if (!CROPS.contains(p.crop())) throw fail(BAD_REQUEST, "Choose a supported crop.");
   if (p.body().trim().length()<10) throw fail(BAD_REQUEST, "Describe your experience in at least 10 characters.");
   validatePhoto(p.photo());
-  db.update("UPDATE posts SET crop=?,title=?,body=?,language=?,photo=?,status='pending',reason='' WHERE id=?",p.crop(),p.title().trim(),p.body().trim(),p.language(),p.photo(),id);
-  return posts("WHERE p.id=?",id).getFirst();
+ }
+ @GetMapping("/posts/{id}/video")
+ ResponseEntity<Resource> video(@RequestHeader(value="Authorization", required=false) String auth, @PathVariable String id) {
+  var viewer = user(auth);
+  var rows = db.queryForList("SELECT p.user_id,p.status,v.file_name FROM post_videos v "
+      + "JOIN posts p ON p.id=v.post_id WHERE p.id=?", id);
+  if (rows.isEmpty()) throw fail(NOT_FOUND, "Video not found.");
+  var row = rows.getFirst();
+  if (!"approved".equals(row.get("status")) && !viewer.get("id").equals(row.get("user_id"))
+      && !"admin".equals(viewer.get("role"))) throw fail(NOT_FOUND, "Video not found.");
+  var resource = videos.resource(row.get("file_name").toString());
+  if (!resource.isReadable()) throw fail(NOT_FOUND, "Video not found.");
+  return ResponseEntity.ok().cacheControl(CacheControl.noStore())
+      .contentType(MediaType.valueOf("video/mp4")).header("X-Content-Type-Options", "nosniff").body(resource);
  }
  void validatePhoto(String photo) {
   if (photo == null || photo.isBlank()) return;

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ROOTS · A field notebook</title>
+  <style>
+    :root { color-scheme: light; --paper: #fcf8ed; --ink: #292d23; --green: #305037; --graphite: #666457; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: #e9e4d8; font: 1.05rem/1.55 Georgia, serif; }
+    main {
+      max-width: 70rem; margin: 1.5rem auto; padding: clamp(1rem, 4.5vw, 3.5rem);
+      background: repeating-linear-gradient(0deg, transparent 0 27px, #5039270d 27px 28px), var(--paper);
+      box-shadow: 0 5px 25px #36332424;
+    }
+    header { position: relative; display: grid; grid-template-columns: 1fr minmax(7rem, 12rem); align-items: center; gap: 1rem; }
+    header svg { width: 100%; color: var(--green); }
+    h1, h2, h3 { color: var(--green); line-height: 1.15; }
+    h1 { margin: .1em 0; font-size: clamp(2.7rem, 7vw, 5rem); letter-spacing: -.05em; }
+    h2 { display: inline-block; margin: 0 0 .7em; font-size: clamp(1.5rem, 3vw, 2rem); }
+    h2::after { content: ""; display: block; margin-top: .18em; height: .22em; border-top: 2px solid #658066; border-radius: 38%; transform: rotate(-1.5deg); }
+    h3 { margin: 0 0 .25em; font-size: 1.16rem; }
+    p { margin: 0; }
+    .note { color: var(--graphite); font-style: italic; }
+    .intro { max-width: 38rem; font-size: clamp(1.1rem, 2vw, 1.35rem); }
+    section { margin-top: 2rem; }
+    .journey, .systems, .branch { display: grid; gap: .8rem; margin: 0; padding: 0; }
+    .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); list-style: none; counter-reset: step; }
+    .journey li { counter-increment: step; }
+    .journey li h3::before { content: counter(step) ". "; font-style: italic; }
+    .systems { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; }
+    .card {
+      padding: .8rem 1rem; border: 1.5px solid #666457; border-radius: 10px 4px 13px 5px / 6px 11px 6px 10px;
+      background: #fcf8edf2; box-shadow: 2px 2px 0 #67635338;
+    }
+    .arrow { text-align: center; font-size: 1.7rem; color: var(--green); }
+    .data { margin-top: 1rem; padding: .2rem 0 .2rem 1rem; border-left: 3px double #658066; }
+    .data p + p { margin-top: .4rem; }
+    .review-head { margin-bottom: .8rem; font-weight: bold; }
+    .branch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    code { font-size: .84em; overflow-wrap: anywhere; }
+    @media (max-width: 660px) {
+      main { margin: 0; }
+      header { grid-template-columns: 1fr 5rem; }
+      .journey, .branch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .systems { grid-template-columns: 1fr; }
+      .arrow { line-height: 1; transform: rotate(90deg); }
+    }
+    @media (max-width: 420px) {
+      .journey, .branch { grid-template-columns: 1fr; }
+    }
+    @media print {
+      @page { size: A4; margin: 12mm; }
+      body { background: white; font-size: 9.5pt; }
+      main { margin: 0; padding: 0; box-shadow: none; }
+      header { grid-template-columns: 1fr 5rem; }
+      h1 { font-size: 30pt; }
+      h2 { font-size: 16pt; }
+      section { margin-top: 1rem; break-inside: avoid; }
+      .card { padding: .45rem .65rem; box-shadow: none; }
+      .journey { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .systems { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); }
+      .branch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .arrow { transform: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <p class="note">A field notebook for the college demo</p>
+      <h1>ROOTS</h1>
+      <p class="intro">Farmers share what worked in their fields. A community admin reviews each experience before it reaches the feed.</p>
+    </div>
+    <svg viewBox="0 0 170 123" aria-hidden="true">
+      <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 81Q70 70 146 81M24 86Q81 78 155 86M41 91l-15 16m34-14-11 20m28-20-4 23m23-23 5 22m15-22 12 18m7-20 17 16" opacity=".55"/>
+        <path d="M84 79C88 65 81 50 87 30M85 69C61 68 45 60 41 44C62 43 77 50 85 69ZM86 55C107 55 124 42 130 27C106 28 91 39 86 55ZM87 35C73 25 69 10 77 5C88 10 94 23 87 35Z"/>
+        <path d="M47 47Q65 52 81 65m9-13q13-11 35-22M78 9q2 13 8 22m-1 51q-5 5-5 15m7-15q9 4 10 12" opacity=".65"/>
+      </g>
+    </svg>
+  </header>
+
+  <section aria-labelledby="journey">
+    <h2 id="journey">A farmer’s journey</h2>
+    <ol class="journey">
+      <li class="card"><h3>Sign in</h3><p>Enter a mobile number and verify the OTP. The local demo shows the code on screen.</p></li>
+      <li class="card"><h3>Explore the feed</h3><p>Search by crop or story, open an experience and bookmark it for later.</p></li>
+      <li class="card"><h3>Share an experience</h3><p>Pick a crop and write what happened. Add a photo if you have one.</p></li>
+      <li class="card"><h3>Track review</h3><p>Find the post under Me → My experiences. A new post shows “Waiting for review.”</p></li>
+      <li class="card"><h3>Ask Beej</h3><p>Get Hindi or English answers drawn from six reviewed topics, with source links where available.</p></li>
+      <li class="card"><h3>Open the map</h3><p>Explore sample district communities. OpenStreetMap tiles need internet.</p></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="stack">
+    <h2 id="stack">Three parts of the app</h2>
+    <div class="systems">
+      <div class="card"><h3>Flutter app</h3><p>Android and browser UI. Sends sign-in, feed, post and review requests to the API.</p></div>
+      <div class="arrow" aria-hidden="true">⇄</div>
+      <div class="card"><h3>Spring Boot API</h3><p>Java 21 verifies codes and roles, handles reviews, saves data and forwards Beej questions.</p></div>
+      <div class="arrow" aria-hidden="true">⇄</div>
+      <div class="card"><h3>Beej service</h3><p>Python / FastAPI matches questions to curated answers and returns a fallback for unsupported topics.</p></div>
+    </div>
+    <div class="data">
+      <p><strong>Local H2 database.</strong> Accounts, posts with optional photos, review status and notes, bookmarks, and OTP and session-token hashes live in <code>backend/data/roots.mv.db</code>. The data survives a server restart.</p>
+      <p><strong>App preferences.</strong> The device or browser keeps the session token so the app can restore sign-in. The database stores its hash.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="review">
+    <h2 id="review">What the admin decides</h2>
+    <p class="review-head">Farmer submits → Post enters the pending queue → Admin reviews</p>
+    <div class="branch">
+      <div class="card"><h3>Approve → Feed</h3><p>The experience becomes visible to the community. Its author sees the approved status.</p></div>
+      <div class="card"><h3>Ask for a change → Farmer</h3><p>The post stays out of the feed. The author sees the reason and can edit and resubmit it for review.</p></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

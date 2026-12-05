@@ -59,7 +59,9 @@ def main():
         wait_service('http://127.0.0.1:8001/health', p)
     if not healthy('http://127.0.0.1:8080/api/health'):
         # The demo profile (fixed codes, seeded accounts) is opt-in and only for this local launcher.
-        p = spawn([str(java), '-jar', str(jar), '--spring.profiles.active=demo'], PROJECT / 'backend', 'api.log')
+        # Relaxed sign-in limits so a rehearsal plus a live demo (all from 127.0.0.1) never hits "too many requests".
+        demo_limits = ['--roots.limits.start-per-ip-hour=1000', '--roots.limits.start-per-phone-hour=200', '--roots.limits.verify-per-ip-10min=1000']
+        p = spawn([str(java), '-jar', str(jar), '--spring.profiles.active=demo', *demo_limits], PROJECT / 'backend', 'api.log')
         wait_service('http://127.0.0.1:8080/api/health', p)
     try:
         with urllib.request.urlopen('http://127.0.0.1:5174/', timeout=2) as response:

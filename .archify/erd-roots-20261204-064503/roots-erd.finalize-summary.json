@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "erd",
+  "quality": "standard",
+  "specification": {
+    "path": "/Users/arihantjain/Desktop/ROOTS/.archify/erd-roots-20261204-064503/candidate.json",
+    "sha256": "a158298b797144c804798c58e84bc88a7c66ab76440cd25586bae179db4a9c61",
+    "bytes": 4720
+  },
+  "artifact": {
+    "path": "/Users/arihantjain/Desktop/ROOTS/.archify/erd-roots-20261204-064503/roots-erd.html",
+    "sha256": "284a841d63dc63efacd6aa6207953c4b7b878821259f1eb2b26ad818c7bbc0ab",
+    "bytes": 957300
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/Users/arihantjain/Desktop/ROOTS/.archify/erd-roots-20261204-064503/roots-erd.finalize.json",
+    "summaryReceipt": "/Users/arihantjain/Desktop/ROOTS/.archify/erd-roots-20261204-064503/roots-erd.finalize-summary.json",
+    "browserCheckReceipt": "/Users/arihantjain/Desktop/ROOTS/.archify/erd-roots-20261204-064503/roots-erd.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "75a2d68c2e586370e3b6665aecdaa8e4d7016250",
+    "count": 5
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.4",
+    "availableVersion": "3.3.4",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-03T14:16:39.690Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 5840,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}

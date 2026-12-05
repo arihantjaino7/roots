@@ -15,8 +15,8 @@ public class RootsApplication {
   return new WebMvcConfigurer() {
    @Override public void addCorsMappings(CorsRegistry registry) {
     registry.addMapping("/api/**").allowedOrigins(origins.split(","))
-      .allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
-      .allowedHeaders("Content-Type", "Authorization");
+      .allowedMethods("GET", "HEAD", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
+      .allowedHeaders("Content-Type", "Authorization", "Range");
    }
   };
  }

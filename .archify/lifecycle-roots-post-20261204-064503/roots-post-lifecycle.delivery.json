@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "de595120-401f-4503-8960-104b9bb6e120",
+  "status": "current",
+  "command": "deliver",
+  "type": "lifecycle",
+  "input": "/Users/arihantjain/Desktop/ROOTS/.archify/lifecycle-roots-post-20261204-064503/candidate.json",
+  "output": "/Users/arihantjain/Desktop/ROOTS/.archify/lifecycle-roots-post-20261204-064503/roots-post-lifecycle.html",
+  "specification": {
+    "sha256": "6b00c22fa48983ee6cf001713727bd83d460a51835a24608a9bc5e72409f9354",
+    "bytes": 2306
+  },
+  "artifact": {
+    "sha256": "159153b7cd33ddfd736552cc7e5bcc3f5020ce39c50091d500b590b66f142e1e",
+    "bytes": 929440
+  }
+}
